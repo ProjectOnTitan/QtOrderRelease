@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-11-29T12:43:35+08:00",
+  "generatedAt": "2026-11-29T15:47:08+08:00",
   "minimumVersions": {
     "taishin": "1.6.9",
     "zf-mega": "1.6.9",
@@ -71,7 +71,7 @@
   "releases": [
     {
       "version": "1.6.10",
-      "channel": "preview",
+      "channel": "stable",
       "publishedAt": "2026-11-29T12:43:35+08:00",
       "sourceCommit": "a31915f4b58a157b7641f472dfeed833eb68cda9",
       "summary": "連線平台時一併告知下單程式版本，版本過舊時明確提示升版並停止接收訊號。",
@@ -133,7 +133,8 @@
           "sha256": "ef5ac1cf7282d80fc3cfb481dbaaba3667c9cb662631ccbc4554c8994024b51c",
           "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/QtOrder_capital_v1.6.10.zip"
         }
-      ]
+      ],
+      "promotedAt": "2026-11-29T15:47:08+08:00"
     },
     {
       "version": "1.6.9",
