@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-11-28T12:25:10+08:00",
+  "generatedAt": "2026-11-29T12:43:35+08:00",
   "minimumVersions": {
     "taishin": "1.6.9",
     "zf-mega": "1.6.9",
@@ -69,6 +69,72 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.10",
+      "channel": "preview",
+      "publishedAt": "2026-11-29T12:43:35+08:00",
+      "sourceCommit": "a31915f4b58a157b7641f472dfeed833eb68cda9",
+      "summary": "連線平台時一併告知下單程式版本，版本過舊時明確提示升版並停止接收訊號。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.10",
+      "notes": {
+        "upgradeNotes": [
+          "本版起，下單程式連線平台時會告知目前的版本；平台會拒絕過舊的版本，請保持啟動器自動更新。"
+        ],
+        "improvements": [
+          "版本低於平台的最低支援版本時，系統紀錄與 Telegram 會顯示需要的版本與下載網址，並停止接收訊號，不再出現看不出原因的錯誤。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.10.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22816603,
+          "sha256": "3c4e9455900ab849a64c6cd34db1947e0f6040cfba1ef07a90f73567a6d4be0f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/Setup_QtOrder_taishin_v1.6.10.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.10.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22936563,
+          "sha256": "e21b00af9fcd9af404a012d5b0bd2ddb86ff78c38ce34816b0227a271387ef86",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/QtOrder_taishin_v1.6.10.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.10.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17834107,
+          "sha256": "ce4766f9d2520df44d5fcaf77674122f8612f564086c885ad903357e8b411ea4",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/Setup_QtOrder_zf-mega_v1.6.10.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.10.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16779557,
+          "sha256": "216ad813248d5ae2a555294a4a9e32ff50da1f5a9c0b787e6963f08810d3e2c8",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/QtOrder_zf-mega_v1.6.10.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.10.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26518513,
+          "sha256": "6a80fdb304d518cdf246f07ba1cf5baef18f6f9f6be2a95f1c87e34d98a3696d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/Setup_QtOrder_capital_v1.6.10.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.10.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27634492,
+          "sha256": "ef5ac1cf7282d80fc3cfb481dbaaba3667c9cb662631ccbc4554c8994024b51c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/QtOrder_capital_v1.6.10.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.9",
       "channel": "stable",
