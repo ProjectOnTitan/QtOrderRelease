@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-11-30T00:15:48+08:00",
+  "generatedAt": "2026-12-02T22:56:52+08:00",
   "minimumVersions": {
     "taishin": "1.6.11",
     "zf-mega": "1.6.11",
@@ -69,6 +69,70 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.12",
+      "channel": "preview",
+      "publishedAt": "2026-12-02T22:56:52+08:00",
+      "sourceCommit": "250172230b7c43b52739e7164e8556e86d30a140",
+      "summary": "修正長時間運行可能發生畫面無回應與定時任務停擺的問題，並消除票證更新時的誤判停單。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.12",
+      "notes": {
+        "fixes": [
+          "長時間運行穩定性修正：將策略授權檢查、訊號通道憑證換發、軟體授權心跳、定期查詢與每日報表等關鍵定時任務改由背景排程執行，並停用不需要的觸控與手寫筆輸入元件，避免主視窗在長時間開機後發生假死、定時對帳停擺或訊號通道憑證逾期未換發的問題。",
+          "票證更新身分核對修正：線上心跳驗票通過後直接沿用已驗證的票證內容進行身分核對，不再重複讀取本機序號紀錄，避免同機多開環境下同時更新票證時誤判停單並反覆彈出提示視窗。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.12.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22827814,
+          "sha256": "7c1fafd968372b5d35bcdd39dd8282324ecb211023869b73249d281246166d5d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/Setup_QtOrder_taishin_v1.6.12.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.12.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22949709,
+          "sha256": "782c15d2af8e1746879be2efde01b1796288bc06e6591d6a92f3151ce54a8c6b",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/QtOrder_taishin_v1.6.12.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.12.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17844410,
+          "sha256": "5b36c60a39c0a163fc109eeba1ca08f0b14baf5d6f910a2d34a08c076b7f901c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/Setup_QtOrder_zf-mega_v1.6.12.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.12.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16792679,
+          "sha256": "f4609a354f057526292e7c6b70d1f31cb0f0ff2f3f508bc3b826d56f51137235",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/QtOrder_zf-mega_v1.6.12.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.12.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26529301,
+          "sha256": "c53a8f3f8bea785d11c6393019d6671ac1c75be9e44996b5323e900c89bb0696",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/Setup_QtOrder_capital_v1.6.12.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.12.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27647901,
+          "sha256": "7359d6d776b6eadc62dc679e1ceb9f43ffbc61d982a4f6b4265b18ddaecc2d0f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/QtOrder_capital_v1.6.12.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.11",
       "channel": "stable",
