@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-02T22:56:52+08:00",
+  "generatedAt": "2026-12-09T09:07:18+08:00",
   "minimumVersions": {
     "taishin": "1.6.11",
     "zf-mega": "1.6.11",
@@ -69,6 +69,71 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.15",
+      "channel": "preview",
+      "publishedAt": "2026-12-09T09:07:18+08:00",
+      "sourceCommit": "8a1040f7526d7954c0a63b138cbed3d151f60cbd",
+      "summary": "修正群益委託查詢改用全部委託並於無委託回傳時同步更新對帳狀態，避免成交或刪單後誤觸交易熔斷卡死。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.15",
+      "notes": {
+        "fixes": [
+          "修正群益委託查詢改用全部委託（`nFormat=1`），避免已成交或已刪單的委託從查詢結果消失而誤判為對帳不一致。",
+          "修正群益無委託資料回傳（`M003`）時同步更新對帳狀態，避免先前遺留的不一致旗標持續觸發交易熔斷。",
+          "補充群益委託回報對帳單元測試。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.15.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22827927,
+          "sha256": "799e1fc8de301e5f9d5632b9d25e3d7aac401a2b21a74384cd9b0c6414760d3e",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/Setup_QtOrder_taishin_v1.6.15.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.15.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22949897,
+          "sha256": "00b5007070886355ee21f665f4a6dcb2519b4b2087ff8031b334b4016b08678e",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/QtOrder_taishin_v1.6.15.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.15.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17844715,
+          "sha256": "dd33697d4cd880c40cb9a8f6e81f875c10e6ebbaba345e3f174df0a8b8b5aa21",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/Setup_QtOrder_zf-mega_v1.6.15.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.15.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16793051,
+          "sha256": "bc7788131b7344bca13b9b3fafa0c4d3061ae92f54a095a2ecaacb3b077dad20",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/QtOrder_zf-mega_v1.6.15.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.15.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26529542,
+          "sha256": "1cfc8c269d754f4b1ad8d73bea36fb620ad519ef28bf48e243de2da0dab9b7d1",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/Setup_QtOrder_capital_v1.6.15.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.15.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27648167,
+          "sha256": "d69744a1127d30189f5ebdbc0f7d0b020d93fe148e621b94d9e61cdf6550eb4d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/QtOrder_capital_v1.6.15.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.12",
       "channel": "preview",
