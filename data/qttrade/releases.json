@@ -2,7 +2,10 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-10-14T00:00:00+08:00",
+  "generatedAt": "2026-12-13T22:23:03+08:00",
+  "minimumVersions": {
+    "kgi": "1.0.0"
+  },
   "product": {
     "id": "qttrade",
     "name": "QtTrade",
@@ -22,5 +25,60 @@
       }
     ]
   },
-  "releases": []
+  "releases": [
+    {
+      "version": "1.0.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-13T22:23:03+08:00",
+      "sourceCommit": "0dd64f5dd1c483adf5599f380c0d4ec369732eb6",
+      "requiresInstaller": true,
+      "summary": "QtTrade 第一個版本，供凱基客戶在自己的電腦上接收策略訊號、自動對期貨與證券帳號下單。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.0.0",
+      "notes": {
+        "upgradeNotes": [
+          "第一個版本，請下載安裝程式安裝（需要系統管理員權限，安裝時會一併註冊凱基簽章元件）；之後的版本會在開啟 QtTrade 時由啟動器自動更新",
+          "使用前需要三樣東西：凱基登入帳號與密碼、凱基憑證（.pfx）、管理員發給您的策略授權 API 金鑰；另需輸入軟體授權碼，授權啟用前不會下單",
+          "帳號密碼、API 金鑰只保存在這台電腦（Windows 加密保存），畫面上只顯示遮罩與末 4 碼"
+        ],
+        "features": [
+          "接收已授權策略的訊號，自動對凱基期貨與證券帳號下單；期貨與證券帳戶可同時啟用",
+          "「設定」頁：填入凱基帳號與密碼、匯入憑證、輸入策略授權 API 金鑰與軟體授權碼，並可逐一設定每個策略的部位換算（期貨為倍率；證券可選倍率或每張金額）",
+          "儀表板一眼看出每個帳號的權益數、未實現損益，以及「庫存＋在途＝策略」是否對得上；對不上會標出差幾筆",
+          "帳號明細可手動下單、平倉、全部平倉，對策略部位差異「帳號補單」，並可對期貨委託減少口數或刪單",
+          "下單前的保護：同一訊號不重複下單、庫存對帳未完成時暫停自動下單、超過上限口數時只縮減不擴大、送單結果不明時暫停並通知",
+          "每次開啟 QtTrade 時由啟動器檢查並套用新版本"
+        ],
+        "improvements": [
+          "開啟後主畫面立即出現，帳號登入券商完成前，碰得到下單或部位的功能會先鎖住並寫明原因（例如「登入中」）",
+          "帳號程序異常結束會自動重新啟動並逐步拉長間隔，反覆失敗時停止並通知，避免一直重登券商",
+          "主要功能可用鍵盤操作；畫面放大到 200% 或視窗很窄時，文字會換行而不是被截斷"
+        ],
+        "fixes": [
+          "無（第一個版本）"
+        ],
+        "knownIssues": [
+          "證券帳戶的手動賣出暫時無法從 QtTrade 送出，請改用凱基 App；自動下單在券商庫存查詢沒有回應時會暫停，不會在不知道庫存的情況下送單",
+          "策略剛建立、平台上尚無任何部位時，部分訊號可能不會下單；請先確認儀表板「策略」部位是否正確，有疑問請聯繫管理員"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.0.0.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223476312,
+          "sha256": "85e02a3db4921f90a0c8c6bb72fe3155c4dd34079429899ef29ed90aa76d50eb",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.0.0/Setup_QtTrade_kgi_v1.0.0.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.0.0.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 239561494,
+          "sha256": "041f2214ae90bf4576404e9b6580251b9a02101b1f6dd686cd8d51d601bcbd7c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.0.0/QtTrade_kgi_v1.0.0.zip"
+        }
+      ]
+    }
+  ]
 }
