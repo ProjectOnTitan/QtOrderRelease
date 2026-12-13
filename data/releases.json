@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-14T01:33:40+08:00",
+  "generatedAt": "2026-12-14T01:50:04+08:00",
   "minimumVersions": {
     "taishin": "1.6.17",
     "zf-mega": "1.6.17",
@@ -69,6 +69,83 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.18",
+      "channel": "preview",
+      "publishedAt": "2026-12-14T01:50:04+08:00",
+      "sourceCommit": "74ce01b55459ee4db798a27e3ea1f7f72a4edfe8",
+      "requiresInstaller": true,
+      "summary": "暫不開放當沖及放空交易，策略面板與授權狀態改版，自動更新預設開啟；本版須重新執行安裝程式。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.18",
+      "notes": {
+        "upgradeNotes": [
+          "本版更新了啟動器，請至發布中心下載新版安裝程式（Setup）重新執行安裝。",
+          "覆蓋安裝會保留您原有的登入設定、交易參數與資料。"
+        ],
+        "features": [
+          "暫不開放當沖及放空交易：會讓部位變成負數、先賣後買，或賣出當天買進的股票（含零股）時，該筆委託不會送出，並跳出「暫不開放當沖及放空交易」提示。",
+          "當沖或空單策略會自動停用，且無法啟用。",
+          "軟體授權與策略授權的狀態統一格式，已開通或已授權時顯示綠勾。"
+        ],
+        "improvements": [
+          "策略列表改以策略名稱顯示，不再顯示策略 ID。",
+          "策略參數在開始下單前都能調整，按下「開始下單」後鎖定，停止下單即可再修改。",
+          "「每張分配金額」改稱「零股定額」，計算方式不變。",
+          "不能補單時不顯示補單按鈕；沒有部位時顯示「－」；同步狀態改以綠勾與紅叉表示。",
+          "自動更新預設開啟；您先前已自行設定過的選擇維持不變。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.18.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22900448,
+          "sha256": "f8792782f9bbcb3e128aea1e661cc13a5c5a5541034355c971dabf4119b90062",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/Setup_QtOrder_taishin_v1.6.18.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.18.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 23038147,
+          "sha256": "26f28367f4b0d91632173a40025f3df4d5f810c1c37e0f0a3a2f2c9388a9baaa",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/QtOrder_taishin_v1.6.18.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.18.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17915261,
+          "sha256": "9f772c726a6c5a3964d37efd98823ffd095e3bcc1332c67e9bba0add462ab1c7",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/Setup_QtOrder_zf-mega_v1.6.18.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.18.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16879019,
+          "sha256": "02004e7d40efe0a913d71cbb18c3d4a4bb6a66aaa9f0233db9198aef224e1fea",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/QtOrder_zf-mega_v1.6.18.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.18.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26599357,
+          "sha256": "bafa299fcf9b5a123d739041330fa1db74612d2fabeedc9299abac9a5df42132",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/Setup_QtOrder_capital_v1.6.18.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.18.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27734728,
+          "sha256": "b60b5df74c7d3bd2d1e63971342ffb53171d362db1609525ce6361ea12eaf505",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/QtOrder_capital_v1.6.18.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.17",
       "channel": "stable",
