@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-13T23:01:14+08:00",
+  "generatedAt": "2026-12-14T01:33:01+08:00",
   "minimumVersions": {
     "taishin": "1.6.11",
     "zf-mega": "1.6.11",
@@ -71,7 +71,7 @@
   "releases": [
     {
       "version": "1.6.17",
-      "channel": "preview",
+      "channel": "stable",
       "publishedAt": "2026-12-13T23:01:14+08:00",
       "sourceCommit": "73afde6cf670fa6049f9b6a9b9ed77a11c5bb941",
       "requiresInstaller": true,
@@ -137,7 +137,8 @@
           "sha256": "48c65db28cd855dccb905ae6a9e97a7e530183670435e0e863cb037e3233dc3a",
           "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.17/QtOrder_capital_v1.6.17.zip"
         }
-      ]
+      ],
+      "promotedAt": "2026-12-14T01:33:01+08:00"
     },
     {
       "version": "1.6.16",
