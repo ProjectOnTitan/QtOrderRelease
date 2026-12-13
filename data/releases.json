@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-09T09:07:18+08:00",
+  "generatedAt": "2026-12-13T22:17:25+08:00",
   "minimumVersions": {
     "taishin": "1.6.11",
     "zf-mega": "1.6.11",
@@ -69,6 +69,80 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.16",
+      "channel": "preview",
+      "publishedAt": "2026-12-13T22:17:25+08:00",
+      "sourceCommit": "0aeee9875989843681c56b494e95e7e3e1a51c33",
+      "requiresInstaller": true,
+      "summary": "新增程式完整性驗證與主畫面在途金額，啟動器在必要元件就緒後會自動繼續更新，並更新相依套件、修補弱點；本版須重新執行安裝程式。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.16",
+      "notes": {
+        "upgradeNotes": [
+          "本版更新了啟動器，舊版啟動器無法自動更新到本版；請至發布中心下載新版安裝程式（Setup）重新執行安裝。",
+          "覆蓋安裝會保留您原有的登入設定、交易參數與資料。"
+        ],
+        "features": [
+          "程式完整性驗證：啟動與開始下單前會核對程式檔案，發現檔案遭竄改或缺漏時停止啟動或停用下單，並提示重新安裝最新版。",
+          "主畫面新增「在途金額」，顯示前日在途應收、應付與今日買賣合計的在途交割淨額，滑鼠移到數字上可看計算明細。"
+        ],
+        "improvements": [
+          "啟動器檢查必要元件時，元件就緒後會自動繼續更新，不必再手動按重試。",
+          "可用購買力的算式只扣除未成交買進，在途款項改由「在途金額」呈現。",
+          "主程式相依套件在同主版本內更新至最新版，並修補台新查詢腳本使用的 ws 套件弱點。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.16.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22891061,
+          "sha256": "535e2c0f822d28d868cddd71d0b1bcaca53abb391d12a161f03654d94cd8fc01",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/Setup_QtOrder_taishin_v1.6.16.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.16.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 23027123,
+          "sha256": "83a5ee1857905600cd2ade988fce653c03f206fd77954d137311964eb7c69ac0",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/QtOrder_taishin_v1.6.16.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.16.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17905751,
+          "sha256": "e8324ea73537e04563ef7aeaaf6268c79e82b0eb2b6ffdc737f997ad9ab3c9e7",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/Setup_QtOrder_zf-mega_v1.6.16.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.16.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16867279,
+          "sha256": "6a353aef730a2a9182db44535753149c461415640c95c113d6f4ed98a3d787df",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/QtOrder_zf-mega_v1.6.16.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.16.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26591366,
+          "sha256": "2409f430ca55d11e1f3983ed2cf451c0c2aaf16a5c44bd8f0df1a1b2e58da9d6",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/Setup_QtOrder_capital_v1.6.16.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.16.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27722920,
+          "sha256": "cce1ee69e2b1218beaf20990e40eecd2ea1fc4eb47eef48d62a6a4a62f79c472",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/QtOrder_capital_v1.6.16.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.15",
       "channel": "preview",
