@@ -2,11 +2,11 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-14T01:33:01+08:00",
+  "generatedAt": "2026-12-14T01:33:40+08:00",
   "minimumVersions": {
-    "taishin": "1.6.11",
-    "zf-mega": "1.6.11",
-    "capital": "1.6.11"
+    "taishin": "1.6.17",
+    "zf-mega": "1.6.17",
+    "capital": "1.6.17"
   },
   "product": {
     "name": "QtOrder",
