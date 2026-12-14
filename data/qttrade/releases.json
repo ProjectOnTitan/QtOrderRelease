@@ -2,7 +2,7 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-14T23:09:27+08:00",
+  "generatedAt": "2026-12-14T23:46:57+08:00",
   "minimumVersions": {
     "kgi": "1.2.0"
   },
@@ -26,6 +26,58 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.3.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-14T23:46:57+08:00",
+      "sourceCommit": "ac8b099028e6f2e57bd22f615791e38e5dba1250",
+      "summary": "修正只訂閱證券策略時收不到訊號的問題；主控台版面精簡，策略設定移到策略頁，帳戶資訊依名下帳號開放證券／期貨。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.3.0",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝，啟動器會自動完成更新",
+          "「跟單」等策略設定由「設定 › 授權」移到「策略」頁；設定 › 授權只負責輸入與測試策略授權金鑰",
+          "下單帳號改為從登入後券商帶回的名下帳號中選擇，不再手動輸入；原本存的帳號若不在名下清單，會標示出來，請重新選擇"
+        ],
+        "features": [
+          "帳戶資訊依名下帳號開放：名下有證券帳號才開放證券、有期貨帳號才開放期貨，沒有的會說明原因",
+          "Telegram 測試通知改為一則模擬的下單失敗通知，格式與實際通知相同，內文會註明是模擬",
+          "訊號狀態的說明會顯示最近一次取得策略訊號憑證的時間，方便確認訊號連線是否正常",
+          "系統日誌收合時改顯示最近一筆警告或錯誤，沒有時顯示「目前沒有警告」"
+        ],
+        "improvements": [
+          "主控台版面精簡：頂列合併成一列；開始／停止下單合為一顆按鈕，預設視窗大小下減少捲動",
+          "頂列燈號與即時數字合併成三格：下單模式與券商回應、訊號與今日筆數、帳號與帳號回應",
+          "軟體授權狀態改依實際能做的事顯示：可自動交易、僅可手動下單、已停止下單或確認中",
+          "策略授權金鑰生效後收起輸入框，要更換時按「重新輸入」",
+          "產品名稱統一為「QtTrade」，並移除視窗上方的功能列",
+          "系統日誌不再寫入大量重複的資訊，警告與錯誤更容易找到"
+        ],
+        "fixes": [
+          "只訂閱證券策略時，訊號連線沒有啟動、收不到證券訊號，連線燈轉紅",
+          "很久沒有新訊號時，連線燈不再誤轉黃燈",
+          "暫不開放的當沖與放空策略，「跟單」不再顯示為已勾選，也不能啟用"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.3.0.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223149381,
+          "sha256": "aee257d6357cd02731046200d977c4e8a3c012f98e78ebed854573436714ed35",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.3.0/Setup_QtTrade_kgi_v1.3.0.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.3.0.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 298876246,
+          "sha256": "d21cfd555fbed294c25f17176056f598c87f9596b6daa385824b8caad22952fe",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.3.0/QtTrade_kgi_v1.3.0.zip"
+        }
+      ]
+    },
     {
       "version": "1.2.0",
       "channel": "stable",
