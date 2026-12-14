@@ -409,12 +409,6 @@ html:has(.productnav:not([hidden])) { --subnav-h: 53px; }
   border-radius: 22.5%;
   object-fit: cover;
 }
-.productnav__note { margin-left: -6px; color: var(--text-secondary); font-weight: 400; }
-
-@media (max-width: 479px) {
-  .productnav__note { display: none; }
-}
-
 /* ---------- 區塊導引 ---------- */
 
 /* 浮在內容左側的留白處；留白不夠寬時不顯示，改用頁首的連結 */
