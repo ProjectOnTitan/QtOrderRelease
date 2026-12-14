@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-14T01:50:04+08:00",
+  "generatedAt": "2026-12-14T21:44:49+08:00",
   "minimumVersions": {
     "taishin": "1.6.17",
     "zf-mega": "1.6.17",
@@ -69,6 +69,86 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.19",
+      "channel": "preview",
+      "publishedAt": "2026-12-14T21:44:49+08:00",
+      "sourceCommit": "5eb1a20cb259c942c2003ce53c91dc914dbfc7df",
+      "requiresInstaller": true,
+      "summary": "主畫面新增「今日」面板與運作中燈號，系統紀錄精簡，可在系統設定關閉買進前的圈存金額檢查，券商連線改由下單機自動管理；本版須重新執行安裝程式。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.19",
+      "notes": {
+        "upgradeNotes": [
+          "本版請至發布中心下載新版安裝程式（Setup）重新執行安裝。",
+          "覆蓋安裝會保留您原有的登入設定、交易參數與資料。"
+        ],
+        "features": [
+          "主畫面新增「今日」面板：顯示時鐘與交易時段、今日概況、待處理事項與常用捷徑。",
+          "標題列的狀態燈號在運作中會持續擴散光圈；滑鼠停留可查看最後確認時間、憑證效期、帳務同步與身分核對等細節。",
+          "系統設定新增「買進前檢查銀行餘額（圈存金額）」，預設開啟。關閉後買進不再比對圈存金額，其他風控檢查照常；關閉前請確認交割款足夠，以免違約交割。兆豐原本就不比對圈存金額，此選項不適用。"
+        ],
+        "improvements": [
+          "移除「登出券商」按鈕：停止下單後即可在設定修改帳號密碼，帳號或密碼有變更時下單機會自動登出舊連線。",
+          "系統紀錄精簡：起始部位改為每項策略一行摘要，例行的授權確認與連線換新只在狀態改變時記錄，下單與異常訊息更容易看到。",
+          "同一批被停用的當沖、放空策略合併成一則提醒，不再每項策略各發一則 Telegram。",
+          "系統紀錄預設為視窗一半高度；離開最新訊息時可按「跟隨最新」回到最下方。"
+        ],
+        "fixes": [
+          "群益：按「更新庫存」時立即送出庫存查詢，不必等下一次定期同步。",
+          "開始下單時「正在登入」不再重複顯示兩次。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.19.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22910702,
+          "sha256": "481c9887f76f194fd43e26d2c81dcd1a2dd3a96289dc48a344e9276216de1088",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.19/Setup_QtOrder_taishin_v1.6.19.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.19.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 23051798,
+          "sha256": "3bebd99f755fe71016a42e438de0da83077cc69df0c1c24b30fda261892dc1f9",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.19/QtOrder_taishin_v1.6.19.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.19.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17926193,
+          "sha256": "9ac9da51eca58ab60f871eac5fd2b8fb4da4d25a7cf26fd43450c058b4ca7342",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.19/Setup_QtOrder_zf-mega_v1.6.19.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.19.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16889963,
+          "sha256": "500d332d845dc39fc390a62848bcac0828f03a91cddd0ca40906b073a0b0d788",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.19/QtOrder_zf-mega_v1.6.19.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.19.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26611374,
+          "sha256": "b92088a74da17f83c4480786e449e1aae563a091bfaa4d727ece946b114e194f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.19/Setup_QtOrder_capital_v1.6.19.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.19.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27745651,
+          "sha256": "588388e28c4d8d063da85ce6a7bd8084fc030520e8edd2806356d355b4b9952a",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.19/QtOrder_capital_v1.6.19.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.18",
       "channel": "preview",
