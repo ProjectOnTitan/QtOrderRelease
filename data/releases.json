@@ -1,0 +1,1305 @@
+{
+  "$schema": "./releases.schema.json",
+  "schemaVersion": 4,
+  "mock": false,
+  "generatedAt": "2026-12-14T01:50:04+08:00",
+  "minimumVersions": {
+    "taishin": "1.6.17",
+    "zf-mega": "1.6.17",
+    "capital": "1.6.17"
+  },
+  "product": {
+    "name": "QtOrder",
+    "repositoryUrl": "https://github.com/ProjectOnTitan/QtOrderRelease",
+    "requirements": [
+      "Windows 10 或 Windows 11（64 位元）",
+      "安裝時需要系統管理員權限，用來註冊券商下單元件與安裝必要元件",
+      "穩定的網路連線"
+    ],
+    "brokerRequirements": [
+      {
+        "brokerName": "台新證券",
+        "items": [
+          "交易憑證（.pfx）"
+        ]
+      },
+      {
+        "brokerName": "兆豐證券",
+        "items": [
+          "交易憑證（.pfx）"
+        ]
+      },
+      {
+        "brokerName": "群益證券",
+        "items": [
+          "交易憑證（.pfx）",
+          "已開通 API 下單權限並簽署相關同意書",
+          "已完成群益 API 連線測試"
+        ]
+      }
+    ],
+    "components": [
+      {
+        "name": ".NET Framework 4.8",
+        "purpose": "QtOrder 的執行環境；Windows 10 1903 以後與 Windows 11 已內建",
+        "brokers": [
+          "taishin",
+          "zf-mega",
+          "capital"
+        ],
+        "url": "https://dotnet.microsoft.com/download/dotnet-framework/net48"
+      },
+      {
+        "name": "Microsoft Visual C++ v14 可轉散發套件（x64）",
+        "purpose": "券商下單與查詢元件需要的 C++ 執行階段",
+        "brokers": [
+          "taishin",
+          "zf-mega"
+        ],
+        "url": "https://aka.ms/vc14/vc_redist.x64.exe"
+      },
+      {
+        "name": "Node.js 16 以上",
+        "purpose": "查詢昨收、庫存與交割戶餘額；安裝程式自動安裝時裝 LTS 版",
+        "brokers": [
+          "taishin"
+        ],
+        "url": "https://nodejs.org/"
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "1.6.18",
+      "channel": "preview",
+      "publishedAt": "2026-12-14T01:50:04+08:00",
+      "sourceCommit": "74ce01b55459ee4db798a27e3ea1f7f72a4edfe8",
+      "requiresInstaller": true,
+      "summary": "暫不開放當沖及放空交易，策略面板與授權狀態改版，自動更新預設開啟；本版須重新執行安裝程式。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.18",
+      "notes": {
+        "upgradeNotes": [
+          "本版更新了啟動器，請至發布中心下載新版安裝程式（Setup）重新執行安裝。",
+          "覆蓋安裝會保留您原有的登入設定、交易參數與資料。"
+        ],
+        "features": [
+          "暫不開放當沖及放空交易：會讓部位變成負數、先賣後買，或賣出當天買進的股票（含零股）時，該筆委託不會送出，並跳出「暫不開放當沖及放空交易」提示。",
+          "當沖或空單策略會自動停用，且無法啟用。",
+          "軟體授權與策略授權的狀態統一格式，已開通或已授權時顯示綠勾。"
+        ],
+        "improvements": [
+          "策略列表改以策略名稱顯示，不再顯示策略 ID。",
+          "策略參數在開始下單前都能調整，按下「開始下單」後鎖定，停止下單即可再修改。",
+          "「每張分配金額」改稱「零股定額」，計算方式不變。",
+          "不能補單時不顯示補單按鈕；沒有部位時顯示「－」；同步狀態改以綠勾與紅叉表示。",
+          "自動更新預設開啟；您先前已自行設定過的選擇維持不變。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.18.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22900448,
+          "sha256": "f8792782f9bbcb3e128aea1e661cc13a5c5a5541034355c971dabf4119b90062",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/Setup_QtOrder_taishin_v1.6.18.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.18.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 23038147,
+          "sha256": "26f28367f4b0d91632173a40025f3df4d5f810c1c37e0f0a3a2f2c9388a9baaa",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/QtOrder_taishin_v1.6.18.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.18.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17915261,
+          "sha256": "9f772c726a6c5a3964d37efd98823ffd095e3bcc1332c67e9bba0add462ab1c7",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/Setup_QtOrder_zf-mega_v1.6.18.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.18.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16879019,
+          "sha256": "02004e7d40efe0a913d71cbb18c3d4a4bb6a66aaa9f0233db9198aef224e1fea",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/QtOrder_zf-mega_v1.6.18.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.18.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26599357,
+          "sha256": "bafa299fcf9b5a123d739041330fa1db74612d2fabeedc9299abac9a5df42132",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/Setup_QtOrder_capital_v1.6.18.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.18.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27734728,
+          "sha256": "b60b5df74c7d3bd2d1e63971342ffb53171d362db1609525ce6361ea12eaf505",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.18/QtOrder_capital_v1.6.18.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.17",
+      "channel": "stable",
+      "publishedAt": "2026-12-13T23:01:14+08:00",
+      "sourceCommit": "73afde6cf670fa6049f9b6a9b9ed77a11c5bb941",
+      "requiresInstaller": true,
+      "summary": "修正 1.6.16 安裝後主程式無法開啟的問題；本版須重新執行安裝程式。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.17",
+      "notes": {
+        "upgradeNotes": [
+          "本版更新了啟動器，請至發布中心下載新版安裝程式（Setup）重新執行安裝。",
+          "已安裝 1.6.16 的客戶請務必安裝本版：1.6.16 的主程式無法開啟。",
+          "覆蓋安裝會保留您原有的登入設定、交易參數與資料。"
+        ],
+        "fixes": [
+          "修正 1.6.16 啟動後主畫面無法載入、程式直接結束的問題。",
+          "修正 1.6.16 的軟體授權啟用與 Telegram 操作按鈕可能無法正常運作的問題。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.17.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22896926,
+          "sha256": "fe43976f2f932c9c3590e6a3bc019faeb7e9049d1d9082c9d722d80d156b63ca",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.17/Setup_QtOrder_taishin_v1.6.17.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.17.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 23035476,
+          "sha256": "e7994d49279e21693ac70c65662d9712b15216d2ba6c8388441f2b9ca5289567",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.17/QtOrder_taishin_v1.6.17.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.17.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17912249,
+          "sha256": "e2c71712d36102586e71eec8b3c0d00058b5bdc5afebfac2c0097dd2e792dc62",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.17/Setup_QtOrder_zf-mega_v1.6.17.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.17.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16874760,
+          "sha256": "76550e5f468b22c6163f473084834b754103b8c9de77013196b44d69d1d0f0ca",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.17/QtOrder_zf-mega_v1.6.17.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.17.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26596884,
+          "sha256": "45fabcd90ce6eca0b61fb9d28c22bce21507978f8b9ed3bd418da463204d0d2a",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.17/Setup_QtOrder_capital_v1.6.17.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.17.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27730001,
+          "sha256": "48c65db28cd855dccb905ae6a9e97a7e530183670435e0e863cb037e3233dc3a",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.17/QtOrder_capital_v1.6.17.zip"
+        }
+      ],
+      "promotedAt": "2026-12-14T01:33:01+08:00"
+    },
+    {
+      "version": "1.6.16",
+      "channel": "preview",
+      "publishedAt": "2026-12-13T22:17:25+08:00",
+      "sourceCommit": "0aeee9875989843681c56b494e95e7e3e1a51c33",
+      "requiresInstaller": true,
+      "summary": "新增程式完整性驗證與主畫面在途金額，啟動器在必要元件就緒後會自動繼續更新，並更新相依套件、修補弱點；本版須重新執行安裝程式。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.16",
+      "notes": {
+        "upgradeNotes": [
+          "本版更新了啟動器，舊版啟動器無法自動更新到本版；請至發布中心下載新版安裝程式（Setup）重新執行安裝。",
+          "覆蓋安裝會保留您原有的登入設定、交易參數與資料。"
+        ],
+        "features": [
+          "程式完整性驗證：啟動與開始下單前會核對程式檔案，發現檔案遭竄改或缺漏時停止啟動或停用下單，並提示重新安裝最新版。",
+          "主畫面新增「在途金額」，顯示前日在途應收、應付與今日買賣合計的在途交割淨額，滑鼠移到數字上可看計算明細。"
+        ],
+        "improvements": [
+          "啟動器檢查必要元件時，元件就緒後會自動繼續更新，不必再手動按重試。",
+          "可用購買力的算式只扣除未成交買進，在途款項改由「在途金額」呈現。",
+          "更新系統相依元件並套用安全性修正。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.16.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22891061,
+          "sha256": "535e2c0f822d28d868cddd71d0b1bcaca53abb391d12a161f03654d94cd8fc01",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/Setup_QtOrder_taishin_v1.6.16.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.16.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 23027123,
+          "sha256": "83a5ee1857905600cd2ade988fce653c03f206fd77954d137311964eb7c69ac0",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/QtOrder_taishin_v1.6.16.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.16.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17905751,
+          "sha256": "e8324ea73537e04563ef7aeaaf6268c79e82b0eb2b6ffdc737f997ad9ab3c9e7",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/Setup_QtOrder_zf-mega_v1.6.16.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.16.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16867279,
+          "sha256": "6a353aef730a2a9182db44535753149c461415640c95c113d6f4ed98a3d787df",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/QtOrder_zf-mega_v1.6.16.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.16.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26591366,
+          "sha256": "2409f430ca55d11e1f3983ed2cf451c0c2aaf16a5c44bd8f0df1a1b2e58da9d6",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/Setup_QtOrder_capital_v1.6.16.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.16.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27722920,
+          "sha256": "cce1ee69e2b1218beaf20990e40eecd2ea1fc4eb47eef48d62a6a4a62f79c472",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.16/QtOrder_capital_v1.6.16.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.15",
+      "channel": "preview",
+      "publishedAt": "2026-12-09T09:07:18+08:00",
+      "sourceCommit": "8a1040f7526d7954c0a63b138cbed3d151f60cbd",
+      "summary": "修正群益委託查詢改用全部委託並於無委託回傳時同步更新對帳狀態，避免成交或刪單後誤觸交易熔斷卡死。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.15",
+      "notes": {
+        "fixes": [
+          "修正群益委託查詢邏輯，避免已成交或已刪單的委託從查詢結果消失而誤判為對帳不一致。",
+          "修正群益在無委託資料回傳時同步更新對帳狀態，避免先前遺留的不一致狀態持續觸發交易熔斷。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.15.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22827927,
+          "sha256": "799e1fc8de301e5f9d5632b9d25e3d7aac401a2b21a74384cd9b0c6414760d3e",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/Setup_QtOrder_taishin_v1.6.15.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.15.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22949897,
+          "sha256": "00b5007070886355ee21f665f4a6dcb2519b4b2087ff8031b334b4016b08678e",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/QtOrder_taishin_v1.6.15.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.15.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17844715,
+          "sha256": "dd33697d4cd880c40cb9a8f6e81f875c10e6ebbaba345e3f174df0a8b8b5aa21",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/Setup_QtOrder_zf-mega_v1.6.15.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.15.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16793051,
+          "sha256": "bc7788131b7344bca13b9b3fafa0c4d3061ae92f54a095a2ecaacb3b077dad20",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/QtOrder_zf-mega_v1.6.15.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.15.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26529542,
+          "sha256": "1cfc8c269d754f4b1ad8d73bea36fb620ad519ef28bf48e243de2da0dab9b7d1",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/Setup_QtOrder_capital_v1.6.15.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.15.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27648167,
+          "sha256": "d69744a1127d30189f5ebdbc0f7d0b020d93fe148e621b94d9e61cdf6550eb4d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.15/QtOrder_capital_v1.6.15.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.12",
+      "channel": "preview",
+      "publishedAt": "2026-12-02T22:56:52+08:00",
+      "sourceCommit": "250172230b7c43b52739e7164e8556e86d30a140",
+      "summary": "修正長時間運行可能發生畫面無回應與定時任務停擺的問題，並消除票證更新時的誤判停單。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.12",
+      "notes": {
+        "fixes": [
+          "長時間運行穩定性修正：將策略授權檢查、訊號通道憑證換發、軟體授權心跳、定期查詢與每日報表等關鍵定時任務改由背景排程執行，並停用不需要的觸控與手寫筆輸入元件，避免主視窗在長時間開機後發生假死、定時對帳停擺或訊號通道憑證逾期未換發的問題。",
+          "票證更新身分核對修正：線上心跳驗票通過後直接沿用已驗證的票證內容進行身分核對，不再重複讀取本機序號紀錄，避免同機多開環境下同時更新票證時誤判停單並反覆彈出提示視窗。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.12.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22827814,
+          "sha256": "7c1fafd968372b5d35bcdd39dd8282324ecb211023869b73249d281246166d5d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/Setup_QtOrder_taishin_v1.6.12.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.12.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22949709,
+          "sha256": "782c15d2af8e1746879be2efde01b1796288bc06e6591d6a92f3151ce54a8c6b",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/QtOrder_taishin_v1.6.12.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.12.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17844410,
+          "sha256": "5b36c60a39c0a163fc109eeba1ca08f0b14baf5d6f910a2d34a08c076b7f901c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/Setup_QtOrder_zf-mega_v1.6.12.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.12.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16792679,
+          "sha256": "f4609a354f057526292e7c6b70d1f31cb0f0ff2f3f508bc3b826d56f51137235",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/QtOrder_zf-mega_v1.6.12.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.12.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26529301,
+          "sha256": "c53a8f3f8bea785d11c6393019d6671ac1c75be9e44996b5323e900c89bb0696",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/Setup_QtOrder_capital_v1.6.12.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.12.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27647901,
+          "sha256": "7359d6d776b6eadc62dc679e1ceb9f43ffbc61d982a4f6b4265b18ddaecc2d0f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.12/QtOrder_capital_v1.6.12.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.11",
+      "channel": "stable",
+      "publishedAt": "2026-11-30T00:15:31+08:00",
+      "sourceCommit": "b861751af4e97e02f7e25abc2f9fbbdbc162501f",
+      "requiresInstaller": true,
+      "summary": "最大庫存金額改由本機設定、訊號數量異常時交 Telegram 確認、券商帳號改為一次性匯入憑證，並新增券商元件自動檢測與註冊；本版須重新執行安裝程式。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.11",
+      "notes": {
+        "upgradeNotes": [
+          "本版更新了啟動器與更新清單格式，舊版啟動器無法自動更新到本版；請至發布中心下載新版安裝程式（Setup）重新執行安裝。",
+          "本版為最低支援版本，舊版本將無法繼續使用，請盡快完成重新安裝。",
+          "覆蓋安裝將自動完成必要元件註冊與環境設定，您原有的登入設定、交易參數與資料皆會完整保留。",
+          "最大庫存金額改由本機設定，未設定時預設為 10,000 元；升級後請到「設定 → 系統 → 最大庫存金額（元）」確認金額，超過上限的買單會被擋下。",
+          "已保存的交易憑證照常使用；日後更換憑證請到「設定 → 券商帳號」重新匯入。"
+        ],
+        "features": [
+          "訊號數量防呆：訊號數量與目前部位相差 100 倍以上時暫停自動下單，改推一張 Telegram 確認卡片，確認無誤按「確認送出」才下單，其他風控檢查照常生效。",
+          "憑證一次性匯入：「券商帳號」分頁選取憑證後輸入密碼即驗證並保管，畫面顯示憑證到期日與剩餘天數，不到 30 天以橘色、不到 14 天以紅色提醒。",
+          "主畫面的可用購買力改為顯示「可用購買力／庫存金額上限」。",
+          "表格欄位可拖曳標題調整寬度，並支援依資料自動調整欄寬。"
+        ],
+        "improvements": [
+          "設定視窗「券商登入」分頁改名為「券商帳號」並重新排版，帳號、密碼、憑證與憑證密碼都填妥後才能按「測試登入」。",
+          "策略面板精簡欄位，並以燈號顯示策略授權狀態。",
+          "開始下單的進度文字更精簡，完成後自動隱藏進度條。",
+          "身分證字號遮蔽改為隱藏中間 3 碼。",
+          "券商元件啟動自動檢查與註冊：軟體啟動時自動檢測群益與兆豐之券商下單元件登錄狀態；若尚未就緒，主動提示並經確認後代為完成註冊。",
+          "設定視窗測試登入前置檢查：點擊「測試登入」前，先行確認券商元件就緒狀態；若未註冊則即時引導註冊，註冊成功後自動繼續測試登入，不再無提示直接回報錯誤。",
+          "權限受阻手動安裝指引強化：若權限不足或遭防毒軟體阻擋，提供券商官方元件專區、發布中心連結與手動註冊指引。"
+        ],
+        "fixes": [
+          "買單估不出價格時改為擋下並告警，不再以 0 元通過購買力檢查。",
+          "訊號目標換算後不到 1 股時不下單並告警，不再自動補成 1 股。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.11.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22826096,
+          "sha256": "3cf15d7115834efe5682d6d1e78d6e500bf37e0dfdcfa4e32670486ccc7fd130",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.11/Setup_QtOrder_taishin_v1.6.11.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.11.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22948380,
+          "sha256": "57b11d25c2a70e7538e10b61f3b0dadefc84f79c549b90ad5d4c2897401b727d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.11/QtOrder_taishin_v1.6.11.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.11.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17843450,
+          "sha256": "22bd8e400b129d18019d3170ca2ddb307372cae29e1afaae12424c932a3f675f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.11/Setup_QtOrder_zf-mega_v1.6.11.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.11.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16791034,
+          "sha256": "e9dc4d698c6f22e4ae883d7ff16574fe145065d3839901aa5703728c348eae06",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.11/QtOrder_zf-mega_v1.6.11.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.11.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26528004,
+          "sha256": "1cc1c49f0e71eb702adba77f6528e981670005271745c5605d34ec373c1446c5",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.11/Setup_QtOrder_capital_v1.6.11.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.11.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27646100,
+          "sha256": "143faf594e146a030e39972e9644d2e19dd694e6bf98849fa889c5578a1d1f38",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.11/QtOrder_capital_v1.6.11.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.10",
+      "channel": "stable",
+      "publishedAt": "2026-11-29T12:43:35+08:00",
+      "sourceCommit": "a31915f4b58a157b7641f472dfeed833eb68cda9",
+      "summary": "連線平台時一併告知下單程式版本，版本過舊時明確提示升版並停止接收訊號。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.10",
+      "notes": {
+        "upgradeNotes": [
+          "本版起，下單程式連線平台時會告知目前的版本；平台會拒絕過舊的版本，請保持啟動器自動更新。"
+        ],
+        "improvements": [
+          "版本低於平台的最低支援版本時，系統紀錄與 Telegram 會顯示需要的版本與下載網址，並停止接收訊號，不再出現看不出原因的錯誤。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.10.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22816603,
+          "sha256": "3c4e9455900ab849a64c6cd34db1947e0f6040cfba1ef07a90f73567a6d4be0f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/Setup_QtOrder_taishin_v1.6.10.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.10.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22936563,
+          "sha256": "e21b00af9fcd9af404a012d5b0bd2ddb86ff78c38ce34816b0227a271387ef86",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/QtOrder_taishin_v1.6.10.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.10.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17834107,
+          "sha256": "ce4766f9d2520df44d5fcaf77674122f8612f564086c885ad903357e8b411ea4",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/Setup_QtOrder_zf-mega_v1.6.10.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.10.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16779557,
+          "sha256": "216ad813248d5ae2a555294a4a9e32ff50da1f5a9c0b787e6963f08810d3e2c8",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/QtOrder_zf-mega_v1.6.10.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.10.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26518513,
+          "sha256": "6a80fdb304d518cdf246f07ba1cf5baef18f6f9f6be2a95f1c87e34d98a3696d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/Setup_QtOrder_capital_v1.6.10.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.10.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27634492,
+          "sha256": "ef5ac1cf7282d80fc3cfb481dbaaba3667c9cb662631ccbc4554c8994024b51c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.10/QtOrder_capital_v1.6.10.zip"
+        }
+      ],
+      "promotedAt": "2026-11-29T15:47:08+08:00"
+    },
+    {
+      "version": "1.6.9",
+      "channel": "stable",
+      "publishedAt": "2026-11-28T12:25:10+08:00",
+      "sourceCommit": "bf6f7647d956cf7afe94e0ffc0a2744167f0a9db",
+      "requiresInstaller": true,
+      "summary": "配合平台券商資料格式更新，策略授權、訊號連線與版本更新改用新格式；所有客戶須下載 1.6.9 安裝程式重新安裝。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.9",
+      "notes": {
+        "upgradeNotes": [
+          "平台已更新券商資料格式，舊版下單程式無法再取得策略授權與訊號，請至發布中心下載所使用券商的 1.6.9 安裝程式覆蓋安裝。",
+          "舊版啟動器讀不到新的版本資訊，不會自動更新到本版，必須手動執行安裝程式；安裝後即恢復自動更新。",
+          "1.6.9 為最低支援版本，低於此版本的下單程式無法繼續使用。"
+        ],
+        "improvements": [
+          "策略授權、訊號連線與版本更新檢查改用平台統一的券商代碼，與平台及其他交易程式一致。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.9.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22815131,
+          "sha256": "9a2ffa46ed6c350d527349fa1aeb8895e61ec132b04a38eb09f13a33d7236097",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.9/Setup_QtOrder_taishin_v1.6.9.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.9.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22935596,
+          "sha256": "8c87c02f4a3637c303f4f8f0236f052d0a06cf3a5e727cccaf8f7d00c3737c58",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.9/QtOrder_taishin_v1.6.9.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.9.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17833351,
+          "sha256": "6687a93a4819073c9b6dc54e116f1eb1df384b4273d14ab0a85fd4aa0170fcca",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.9/Setup_QtOrder_zf-mega_v1.6.9.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.9.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16779059,
+          "sha256": "c30b19326ef96ec3faf908d56e0f7e0372f8063f6f41992816750a951ffd700d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.9/QtOrder_zf-mega_v1.6.9.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.9.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26517764,
+          "sha256": "a3a6fffb2ede2f5723740c0658576996a090a0d5c9419824382d595e91155f53",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.9/Setup_QtOrder_capital_v1.6.9.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.9.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27633943,
+          "sha256": "71022d3fd278c5b4c9cbcefa7ccd9fd715e8452cb03a59b48a38e2877cabad97",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.9/QtOrder_capital_v1.6.9.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.8",
+      "channel": "preview",
+      "publishedAt": "2026-11-27T15:27:20+08:00",
+      "sourceCommit": "5bb6e858b45ed610b85040f7ea9c01d9888cf695",
+      "summary": "修正倍數模式非零訊號保底 1 股防護、簡化問題診斷紀錄為本機一鍵打包至桌面、修正兆豐盤後零股刪單時段判定，以及修正群益盤後零股下單時段切換。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.8",
+      "notes": {
+        "features": [
+          "一鍵打包問題診斷紀錄：設定視窗之問題診斷紀錄簡化為本機一鍵打包功能，自動匯出系統環境與最近 3 天去敏日誌為壓縮檔儲存於桌面，生成 6 碼診斷代碼並自動開啟檔案所在位置，免去雲端連線等待。"
+        ],
+        "fixes": [
+          "策略倍數非零訊號保底機制：修正策略在倍數模式下，當訊號目標股數小於 0.5 張（500 股）經四捨五入計算可能歸零的問題，增設非零訊號至少保底 1 股（買進保底 +1 股、賣出保底 -1 股）防護機制。",
+          "兆豐證券盤後零股刪單修正：於盤後零股時段（13:35～14:30）自動套用盤後零股設定，修正盤後手動刪單遭券商拒絕的問題。",
+          "群益證券盤後零股下單修正：於盤後零股時段（13:35～14:30）自動切換為盤後零股限價委託，修正盤後零股委託遭退單的問題。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.8.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22815054,
+          "sha256": "3eac7f76f21f475a1a3c50d9190ba2fd0f9cbada3b6e6322ed6befa11a203cdf",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.8/Setup_QtOrder_taishin_v1.6.8.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.8.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22935578,
+          "sha256": "c616b70f33dac428a4bd055068941ba103c32713e8f8bee8b132e52125418579",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.8/QtOrder_taishin_v1.6.8.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.8.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17833372,
+          "sha256": "b6e5dbc20d9704be693af3356d7fb245d78b3f2cb6d5b8e76a24a22ee16fdba2",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.8/Setup_QtOrder_zf-mega_v1.6.8.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.8.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16779034,
+          "sha256": "9603db616b8afce0414c99cba21d91cf1f7e56c1357dc552bceb5d16dadc6843",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.8/QtOrder_zf-mega_v1.6.8.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.8.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26517664,
+          "sha256": "a489f7a7b1d73bc5c57dad7e3440511cd93c0902b7b5dc20acebbb748b7d9ae9",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.8/Setup_QtOrder_capital_v1.6.8.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.8.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27633879,
+          "sha256": "dcc8442107fcb968f38674d18d1cba1d8d938d475bd33960f894ef89698e5438",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.8/QtOrder_capital_v1.6.8.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.7",
+      "channel": "stable",
+      "publishedAt": "2026-11-24T10:56:15+08:00",
+      "sourceCommit": "f27d743e419497e6549cc455dd2eeeabeaba035b",
+      "requiresInstaller": true,
+      "summary": "移除券商商標圖示改用 QtOrder 產品圖示，修正庫存價格格式顯示與報價查詢連線穩定性。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.7",
+      "notes": {
+        "upgradeNotes": [
+          "桌面捷徑與安裝程式已全面改用 QtOrder 產品圖示，若需更新桌面捷徑圖示，請下載所使用券商的安裝程式覆蓋安裝。"
+        ],
+        "fixes": [
+          "移除安裝程式與桌面捷徑中之券商商標圖示，確保品牌與商標合規。",
+          "修正庫存損益清單中整數價格顯示尾數 .00 的問題，三家券商顯示風格完全一致。",
+          "修正群益證券在特定網路環境下可能造成畫面無回應的問題。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.7.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22808181,
+          "sha256": "df94b69b8ada0de7704f7b8dd76c881724c9cccfca4872d15ca845622547c9f6",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.7/Setup_QtOrder_taishin_v1.6.7.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.7.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22928324,
+          "sha256": "b7c604d79492c328a5457510a3cf7390e59f41de65d25f450d54fbf513b52b92",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.7/QtOrder_taishin_v1.6.7.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.7.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17826187,
+          "sha256": "52b44659d97d056f6776a7c006e2aceeb32e3d477ae39d4f6ae7f663775699ce",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.7/Setup_QtOrder_zf-mega_v1.6.7.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.7.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16771960,
+          "sha256": "100f2a2da293464773b708fdf3a6b2075b4ce9025f2168ef72b906226eeb8beb",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.7/QtOrder_zf-mega_v1.6.7.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.7.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26510830,
+          "sha256": "ae5654d08001c3f9bfd821c1760c8a32c5795233839f3de74e1129d1b7b71d30",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.7/Setup_QtOrder_capital_v1.6.7.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.7.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27627188,
+          "sha256": "76d848df848a60cb5cddbc22f271b95e898fcb6d865891fccdaf69fff33f1981",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.7/QtOrder_capital_v1.6.7.zip"
+        }
+      ],
+      "promotedAt": "2026-11-27T14:52:13+08:00"
+    },
+    {
+      "version": "1.6.6",
+      "channel": "preview",
+      "publishedAt": "2026-11-02T02:52:12+08:00",
+      "sourceCommit": "c02a36c29e4ea4f9fa5c4019bf16633844c43cce",
+      "requiresInstaller": true,
+      "summary": "修正下載引導頁面，並改善測試環境下的授權核對紀錄標示。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.6",
+      "notes": {
+        "upgradeNotes": [
+          "請下載所使用券商的 1.6.6 預覽版安裝程式，安裝至原本資料夾；啟動器的下載引導修正需透過新版安裝程式取得"
+        ],
+        "improvements": [
+          "改善測試環境下的授權核對紀錄標示，便於顧問協助排查授權設定問題"
+        ],
+        "fixes": [
+          "啟動、更新與券商元件修復的下載引導會直接開啟所使用券商的下載頁面"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.6.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22709387,
+          "sha256": "3fe81c9d66ca11b328fa6875751b97377cd8ac11b98e9aad7e6228bc400e05af",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.6/Setup_QtOrder_taishin_v1.6.6.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.6.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22866927,
+          "sha256": "e93880357246d9cd4e8d985b04ae32a864ab52eeda89b0569a90413361f3665b",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.6/QtOrder_taishin_v1.6.6.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.6.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17795750,
+          "sha256": "c61ff7368e871f463b0a5b537ebd3ba80faba63a2afff88346c5a10aad81d123",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.6/Setup_QtOrder_zf-mega_v1.6.6.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.6.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16713529,
+          "sha256": "d42e835381c4018ff063c579457a720d6dc182b16729555ad139b88496e62842",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.6/QtOrder_zf-mega_v1.6.6.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.6.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26422381,
+          "sha256": "8ac6d83cd6f4735abfe09be6b906c55a31b59c1baec12e61fc75a1dc97402d22",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.6/Setup_QtOrder_capital_v1.6.6.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.6.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27569673,
+          "sha256": "9ff24de380c1293f8e8269fe6a0cdef0487b72fe076273ed2162c97fe357dfab",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.6/QtOrder_capital_v1.6.6.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.5",
+      "channel": "stable",
+      "publishedAt": "2026-11-01T23:14:00+08:00",
+      "sourceCommit": "cda711f86afaef00d762f62b9964869c908b6487",
+      "requiresInstaller": true,
+      "summary": "安裝完成後可選擇直接開啟所安裝券商的 QtOrder。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.5",
+      "notes": {
+        "upgradeNotes": [
+          "請下載所使用券商的 1.6.5 安裝程式，安裝至原本資料夾；本次變更需透過新版安裝程式取得"
+        ],
+        "features": [
+          "安裝完成頁新增預設勾選的「開啟 QtOrder（券商名稱）」，可取消勾選；按「完成」後開啟所安裝券商的程式",
+          "開啟時使用與桌面捷徑相同的啟動器，仍由客戶按「開始下單」；靜默安裝不自動開啟程式"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.5.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22709274,
+          "sha256": "a18727189c1744d5e4255623e81188aeee7ac4fc7b029eceda61d64dd15347a3",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.5/Setup_QtOrder_taishin_v1.6.5.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.5.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22866622,
+          "sha256": "60395d4c3d23357f42c22bbafa965cc4a6981bcfeabab1cce89c7df2dc6a6360",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.5/QtOrder_taishin_v1.6.5.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.5.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17795568,
+          "sha256": "afda699ee62d62f4ca2d94cedd48fcd255067486cdc8adf199975d1b7d9d0a54",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.5/Setup_QtOrder_zf-mega_v1.6.5.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.5.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16713312,
+          "sha256": "86a29b724c5a2a2b8b126451aacfb7341bf0190a2276086cc4ee8738cc81e5c9",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.5/QtOrder_zf-mega_v1.6.5.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.5.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26422269,
+          "sha256": "e5eab825c775c888760a35ec196c70d5f94708e4af9f239a2438056b09857984",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.5/Setup_QtOrder_capital_v1.6.5.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.5.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27569320,
+          "sha256": "50dcd37f26d27a5f147ddec7073c09976d65badc4f381f09932877b3205dea31",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.5/QtOrder_capital_v1.6.5.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.4",
+      "channel": "stable",
+      "publishedAt": "2026-11-01T22:27:07+08:00",
+      "sourceCommit": "6134a55020709349c83995b1e10942df0c45fba6",
+      "summary": "新增券商測試登入，修正策略授權首次輸入金鑰卻提示尚未輸入的問題。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.4",
+      "notes": {
+        "upgradeNotes": [
+          "已安裝 1.6.2 或以上版本的電腦可透過啟動器更新，不需重新安裝；更舊的安裝請下載所使用券商的 1.6.4 安裝程式，安裝至原本資料夾",
+          "測試登入會連線實際券商，請先停止下單並登出，再於「設定 → 券商登入」測試；測試不開始下單，也不代替委託簽章及送單權限的確認"
+        ],
+        "features": [
+          "「設定 → 券商登入」加入「測試登入」，直接使用目前尚未儲存的帳密、憑證與兆豐開戶資料驗證連線及帳號載入，完成後結束測試，不改寫設定",
+          "測試提供等待狀態、成功或失敗原因、取消及逾時清理；關閉設定視窗時會先取消並清理測試程序"
+        ],
+        "fixes": [
+          "修正首次輸入策略授權 API 金鑰並點選「驗證策略」時，仍誤報「尚未輸入 API 金鑰」的問題",
+          "「驗證策略」與「儲存設定」優先使用目前輸入的金鑰，只有欄位留空時才沿用已保存的金鑰"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.4.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22709236,
+          "sha256": "e556f3b43e0acdb2b652ea787b9a1030accf8049bf21eb599a677a7e180d7b14",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.4/Setup_QtOrder_taishin_v1.6.4.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.4.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22866625,
+          "sha256": "4248da511e16af802eae194fa83a4b6fb114a1084b3e553e892adb0dc426166c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.4/QtOrder_taishin_v1.6.4.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.4.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17795543,
+          "sha256": "260d360c3b5f6dd816833a3282fcfcb49c86bacd6ccf2e0e305d607b9b41520f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.4/Setup_QtOrder_zf-mega_v1.6.4.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.4.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16713305,
+          "sha256": "b96d7456c84b32adc0715a2d00d9e1b89f68204842ecb6d8aa05ef5d49733d84",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.4/QtOrder_zf-mega_v1.6.4.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.4.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26422238,
+          "sha256": "30a66481b0b71b8cf67055d68a3cf4b4281735a39343a7ac137b57f73fb17f58",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.4/Setup_QtOrder_capital_v1.6.4.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.4.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27569325,
+          "sha256": "df35542bb73308e9318d1e68d3dfc13cefe7f533b962b4da5d1a2b9a6f71a785",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.4/QtOrder_capital_v1.6.4.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.3",
+      "channel": "stable",
+      "publishedAt": "2026-11-01T22:06:11+08:00",
+      "sourceCommit": "7c5971ba9bfe96bdd7bcb4743c9779d2958d20a5",
+      "summary": "修正軟體授權的離線票證全部驗證失敗的問題，恢復離線保護與開始下單前的身分核對。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.3",
+      "notes": {
+        "upgradeNotes": [
+          "這一版的最低支援版本調整為 1.6.3，低於此版本的下單機必須更新後才能啟動",
+          "已安裝 1.6.2 的電腦由啟動器自動更新，不需重新安裝；1.6.1 以前的版本請從發布中心下載所使用券商的 1.6.3 安裝程式，安裝至原本資料夾，不需先解除安裝"
+        ],
+        "fixes": [
+          "修正軟體授權離線票證驗證失敗的問題：更新後可正常保存授權主機發出的離線票證，連不上授權主機時依票證期限繼續運作，開始下單前的身分核對亦恢復正常。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.3.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22704048,
+          "sha256": "d17c1236735e6eb73664a8efc547c594c01fa13a73d1ec7dead24bedaa5385c5",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.3/Setup_QtOrder_taishin_v1.6.3.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.3.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22858984,
+          "sha256": "70bd5cfcf1593c7e52cfe6ac3ec283cf762210fa5938ff8344abba0bd3230037",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.3/QtOrder_taishin_v1.6.3.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.3.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17790190,
+          "sha256": "6bee4d1f977bbd3e93af8dff841a36fcbb88d639a5fa7309491efa538f182df0",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.3/Setup_QtOrder_zf-mega_v1.6.3.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.3.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16707051,
+          "sha256": "3abc41c2525cca88ab6b7a3bd5579d6b85ea5eadcbedc530f73c7fe883d7174f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.3/QtOrder_zf-mega_v1.6.3.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.3.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26416581,
+          "sha256": "2542ddd6ccd467b51a3050cdc357e8dfb2711b9a047141669cf8183e5e49caf1",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.3/Setup_QtOrder_capital_v1.6.3.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.3.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27562912,
+          "sha256": "35d5d05a4f108445d207a1a4b4ca3744c755b7cdcb99c33a13bc38621151a720",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.3/QtOrder_capital_v1.6.3.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.2",
+      "channel": "stable",
+      "publishedAt": "2026-11-01T21:29:35+08:00",
+      "sourceCommit": "81cb963430f72903ac8778bbfc1d62ef8f462643",
+      "requiresInstaller": true,
+      "summary": "開始下單整合券商登入與初始化進度，切換至正式策略授權主機，並加入每日重啟自動更新。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.2",
+      "notes": {
+        "upgradeNotes": [
+          "這一版需要重新執行安裝程式：請從發布中心下載所使用券商的 1.6.2 安裝程式，安裝至原本資料夾，不需先解除安裝；舊啟動器無法只靠更新套件取得這次的啟動器功能",
+          "策略訊號改用顧問提供的 API 金鑰取得授權商品與訊號通道，請在「設定 → 授權」確認軟體授權碼及策略授權 API 金鑰；原有共用訊號金鑰不再使用",
+          "功能列不再提供獨立的「登入券商」，請按「開始下單」依序完成檢核及登入；XQ 自動下單也必須先完成開始下單，停止下單後不再依 XQ 訊號自動送單",
+          "兆豐客戶請在「設定 → 券商登入」填入開戶資料上的分公司代號與證券帳號，缺少或格式不符時無法開始下單",
+          "本版已切換至正式策略授權主機；若曾由維護人員調整過連線設定，請聯繫維護人員確認"
+        ],
+        "features": [
+          "開始下單顯示八階段進度，包含設定、授權、券商元件、登入、帳號載入、身分核對與訊號通道；支援取消、失敗原因提示及重新啟動",
+          "每日重啟會先由新版啟動器檢查更新，遇到可直接更新的版本會下載並驗證，再重新登入及開始下單；需重新安裝的版本則通知客戶處理",
+          "策略授權商品與券商最大庫存金額由平台同步，並於開始下單前核對券商登入身分與軟體授權持有人",
+          "支援 ETF 與 ETN 的價格級距及近漲跌停價計算"
+        ],
+        "improvements": [
+          "主畫面改為深色儀表板，提供狀態燈、策略參數視窗及面板展開收合，帳密集中至設定視窗",
+          "授權碼與策略授權 API 金鑰以遮蔽欄位顯示，狀態文字不再重複顯示金鑰片段",
+          "登入前檢查券商元件，缺少註冊時提供說明與處理引導；自動重連不會反覆要求註冊",
+          "系統紀錄與 Telegram 通知統一用語及錯誤處理提示，例行查詢與恢復訊息減少重複通知"
+        ],
+        "fixes": [
+          "修正軟體授權驗證連不上授權主機時仍可能顯示已驗證的問題",
+          "修正群益整股與零股委託的價格及送出結果判斷，整股限價失敗時不會改用市價重送",
+          "修正群益重複註冊回報事件及手動委託未執行券商層風控檢查的問題",
+          "台新元件不再使用不適用的註冊方式，並修正視窗、輸入框與按鈕的顯示及對齊"
+        ],
+        "knownIssues": [
+          "群益成交回報目前記錄在下單機的系統紀錄，暫不推送 Telegram 成交通知，以避免重新登入時重複推送當日回補的成交"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.2.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22704008,
+          "sha256": "82df9ecc1ba29becac3029850e735cbb8acffd391e743890cabf706247429572",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.2/Setup_QtOrder_taishin_v1.6.2.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.2.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22858954,
+          "sha256": "f8c3b16f2b908a668623907fd079f7c96a3906ffc52634e068129d0b885212c8",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.2/QtOrder_taishin_v1.6.2.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.2.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17790167,
+          "sha256": "6d47346c6bbdd866f547257345f20200d1d0d61cd243d1a12ef9419847854704",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.2/Setup_QtOrder_zf-mega_v1.6.2.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.2.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16707014,
+          "sha256": "efa5b684bcda174a5bdc04fd8174fd567c0110aded519fab0dee79c6235afdfb",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.2/QtOrder_zf-mega_v1.6.2.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.2.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26416547,
+          "sha256": "af4ff133f45d2721a41619ef3c9fe7a472c61d52961b9e884d6b750554ae68eb",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.2/Setup_QtOrder_capital_v1.6.2.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.2.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27562880,
+          "sha256": "67299379bca4a8aeb5a12bd9f5e1d4c4c49a594877249bcd59e9d4347f0cc190",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.2/QtOrder_capital_v1.6.2.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.1",
+      "channel": "stable",
+      "publishedAt": "2026-10-13T21:33:56+08:00",
+      "sourceCommit": "b95ea51a0934fc73b4d0d78526c1bdf44623b2c1",
+      "requiresInstaller": true,
+      "summary": "修正群益安裝程式無法註冊下單元件的問題，安裝程式改為繁體中文並會自動安裝缺少的必要元件。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.1",
+      "notes": {
+        "upgradeNotes": [
+          "這一版需要重新執行安裝程式，啟動器不會自動更新：請到發布中心下載所使用券商的安裝程式，安裝到原本的資料夾，不需要先解除安裝",
+          "安裝時若缺少必要元件，安裝程式會從官方網站下載並安裝，需要連上網際網路，可能多花幾分鐘",
+          "群益證券：安裝 1.6.0 時出現「RegSvr32 failed with exit code 0x3」並選擇略過的客戶，請執行這一版的安裝程式，否則無法使用群益的下單元件"
+        ],
+        "features": [
+          "安裝程式會檢查並自動安裝各券商需要的元件（.NET Framework 4.8、Microsoft Visual C++ 執行階段、台新所需的 Node.js），自動安裝失敗時會提示官方載點",
+          "發布中心的「安裝與驗證」列出各券商需要的元件與官方載點"
+        ],
+        "improvements": [
+          "安裝程式改為繁體中文",
+          "主程式、啟動器與安裝程式改用 QtOrder 產品圖示"
+        ],
+        "fixes": [
+          "修正群益證券的安裝程式在部分電腦上無法註冊下單元件（RegSvr32 結束代碼 0x3）的問題"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.1.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22655566,
+          "sha256": "9d3af0a77985b25eb4116df838106253713568d064ee91d05279ae18b857bd2d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.1/Setup_QtOrder_taishin_v1.6.1.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.1.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22814203,
+          "sha256": "f2b5eb51ea5371052a6b86f20125c61fd474aaf3f1653b542c4af5ebb7ce3c77",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.1/QtOrder_taishin_v1.6.1.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.1.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17744520,
+          "sha256": "091cc89655f66a31caa9e9d2013991faa09022bd5dacb4f4fc28860fb3df7dbb",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.1/Setup_QtOrder_zf-mega_v1.6.1.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.1.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16662532,
+          "sha256": "10d2aad61fc145f1ce6d77af2a8f98895a401e19183fe96a3404ad22aa48bdc7",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.1/QtOrder_zf-mega_v1.6.1.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.1.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26370283,
+          "sha256": "8a70979f7c919c9f3c999b95e8467be2a5ebeba1b245ea23dab1eaa6706d9101",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.1/Setup_QtOrder_capital_v1.6.1.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.1.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27518106,
+          "sha256": "52a0ae60f0641f68f6286380b96987b680d64e7614c80622c21427a41b501b28",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.1/QtOrder_capital_v1.6.1.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "channel": "stable",
+      "publishedAt": "2026-10-13T17:49:43+08:00",
+      "sourceCommit": "276b643668b9f27ba9f4bed9aab365ce28543208",
+      "requiresInstaller": true,
+      "summary": "第一個從 QtOrder 發布中心提供的版本，自動更新改由發布中心提供並核對下載檔案。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.0",
+      "notes": {
+        "upgradeNotes": [
+          "這是第一個從發布中心提供的版本，請下載安裝程式安裝；先前取得的舊版 QtOrder 無法自動更新到這一版",
+          "安裝程式不含訊號服務金鑰：請向券商取得金鑰檔，存放為所選券商安裝目錄下的 `app.local.config`（例如 `C:\\QtOrder\\zf-mega\\app.local.config`），否則無法啟動交易監控",
+          "公司或券商有防火牆時，請放行發布中心「安裝與驗證」列出的網域，啟動器才收得到更新"
+        ],
+        "improvements": [
+          "自動更新改由 QtOrder 發布中心提供，下載後會核對檔案的 SHA-256 與大小，不符就不套用",
+          "啟動器只會更新到較新的版本，切換發布通道時不會退回舊版",
+          "連不上更新伺服器時，啟動器會在倒數 10 秒後啟動目前的版本",
+          "所有下單都需要有效的軟體授權；連不上授權主機時，以離線票證繼續運作並提醒客戶",
+          "收到缺少或無法解析目標股數的訊號時改為拒收，不再當成平倉",
+          "設定頁的發布通道改稱「穩定版」與「預覽版」"
+        ],
+        "features": [
+          "台新、兆豐與群益分別提供安裝程式，各自保存設定與更新狀態",
+          "請依實際使用券商下載；舊設定需手動遷移，軟體授權需重新啟用"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.0.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 21972319,
+          "sha256": "7b3ae48bfa0ffbf0e26f27378c795f1a721749175263388f520d8f192c3a4e5c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.0/Setup_QtOrder_taishin_v1.6.0.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.0.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 22525158,
+          "sha256": "bd806f88de5abcffd1e703e29fc21cd6ff6513a42bb2bb929d0ed515c10bc996",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.0/QtOrder_taishin_v1.6.0.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.0.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17058468,
+          "sha256": "5088a2d69f20462941bee5018cccdbe3c4728ad40907eb514892c1ff26812b5b",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.0/Setup_QtOrder_zf-mega_v1.6.0.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.0.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16372852,
+          "sha256": "4452d3af4d8c2b836c6b8290cb8e6309804e8a6ea8ef5b7c5f959dbef35da57d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.0/QtOrder_zf-mega_v1.6.0.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.0.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 23015417,
+          "sha256": "633034025d9bc266e83323a56d087790f0983a76f3fa50bf054c815cfb399205",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.0/Setup_QtOrder_capital_v1.6.0.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.0.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 24154183,
+          "sha256": "9893a7213d431c434dc8c84714b648140457811b8e2cdd63ef7288b8bc7d4466",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.0/QtOrder_capital_v1.6.0.zip"
+        }
+      ]
+    }
+  ]
+}

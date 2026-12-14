@@ -1,0 +1,142 @@
+{
+  "$schema": "../releases.schema.json",
+  "schemaVersion": 4,
+  "mock": false,
+  "generatedAt": "2026-12-14T02:02:16+08:00",
+  "minimumVersions": {
+    "kgi": "1.0.0"
+  },
+  "product": {
+    "id": "qttrade",
+    "name": "QtTrade",
+    "repositoryUrl": "https://github.com/ProjectOnTitan/QtOrderRelease",
+    "requirements": [
+      "Windows 10 或 Windows 11（64 位元）",
+      "安裝時需要系統管理員權限",
+      "穩定的網路連線"
+    ],
+    "brokerRequirements": [
+      {
+        "brokerName": "凱基期貨",
+        "items": [
+          "凱基期貨帳號",
+          "凱基憑證（.pfx）"
+        ]
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "1.1.0",
+      "channel": "preview",
+      "publishedAt": "2026-12-14T02:02:16+08:00",
+      "sourceCommit": "a63a07ebd9d870f88d7059c0e8aadf72855d7063",
+      "requiresInstaller": true,
+      "summary": "期貨下單改以策略目標部位為準並自動補上差額，可選大台／小台／微台下單；新增收盤後自動重開與自動更新開關，補上多項證券與期貨的下單保護。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.1.0",
+      "notes": {
+        "upgradeNotes": [
+          "這一版更新了啟動器，請到發布中心下載安裝程式重新安裝；設定與資料會保留",
+          "**期貨下單量的算法改變**：下單量不再是「訊號這次與上次的差」，而是「同一商品所有策略的目標部位 − 帳上實際部位」。升級後第一次開始下單前，請先到「策略」頁確認帳上的期貨部位與策略目標一致，否則下一則訊號會把差額一次下出去",
+          "有啟用證券帳戶時，下午自動關閉的時間由 13:50 改為 14:35"
+        ],
+        "features": [
+          "期貨下單以策略目標部位為準：先前沒成交、被退單或被縮減而少掉的口數，會在下一次訊號變動時自動補上",
+          "期貨策略可以選擇下單商品：訊號是大台時可改下小台或微台（設定 › 授權的「下單商品」），口數不換算，縮放請調倍率",
+          "收盤自動關閉後，會在下一個交易時段開始前（08:33、14:33）自動重新開啟並檢查更新；是否自動登入並開始下單，依「啟動後自動開始下單」的設定",
+          "設定 › 系統 › 軟體更新新增「自動更新」開關：開啟時有新版本直接更新，關閉時啟動器倒數後開啟目前版本",
+          "第一次使用時，儀表板會列出開始下單前要完成的三件事，並可直接跳到要填的地方",
+          "QtTrade 連線期間不會讓電腦進入睡眠"
+        ],
+        "improvements": [
+          "期貨市價單每筆最多 5 口，超過會自動拆成多筆送出，不再整筆被交易所退回",
+          "訊號收到後等超過 60 秒才輪到處理時不下單並通知；比已處理的訊號還舊的訊號會略過",
+          "策略頁的期貨補單不會把部位補過最大持倉",
+          "證券：放空的訊號不下單；今天買進的股數今天不能賣；平台標示為當沖或放空的策略不會啟用並顯示原因",
+          "證券訊號因帳號未登入或未開啟自動下單而沒有送出時，會發出通知說明原因",
+          "設定頁的期貨「單筆最大」更名為「最大持倉」，與實際行為一致"
+        ],
+        "fixes": [
+          "有啟用證券帳戶時，下午 13:50 自動關閉會讓盤後零股（13:35–14:30）送不出去"
+        ],
+        "knownIssues": [
+          "證券帳戶沒有部位差異的顯示與補單；帳號未就緒時錯過的證券訊號，要等同一檔股票的下一則訊號才會補上",
+          "收盤後自動重新開啟與啟動器的自動更新流程尚未在所有電腦環境驗證；若沒有自動重新開啟，請手動開啟 QtTrade",
+          "期貨下單量的新算法、市價單拆單與證券「當日買進不可賣出」尚未經實際委託驗證，本版先以預覽版提供"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.1.0.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223094051,
+          "sha256": "9264d8f4e7d1734c9f5e1485ac670eeca08e5316227cdd7aa6b042f7e96b2312",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.1.0/Setup_QtTrade_kgi_v1.1.0.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.1.0.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 239053633,
+          "sha256": "ac453c73f631aad683769b074d9e1ba91e378c471c58ba67b9ed94bf37d3c6a4",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.1.0/QtTrade_kgi_v1.1.0.zip"
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-13T22:23:03+08:00",
+      "sourceCommit": "0dd64f5dd1c483adf5599f380c0d4ec369732eb6",
+      "requiresInstaller": true,
+      "summary": "QtTrade 第一個版本，供凱基客戶在自己的電腦上接收策略訊號、自動對期貨與證券帳號下單。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.0.0",
+      "notes": {
+        "upgradeNotes": [
+          "第一個版本，請下載安裝程式安裝（需要系統管理員權限，安裝時會一併註冊凱基簽章元件）；之後的版本會在開啟 QtTrade 時由啟動器自動更新",
+          "使用前需要三樣東西：凱基登入帳號與密碼、凱基憑證（.pfx）、管理員發給您的策略授權 API 金鑰；另需輸入軟體授權碼，授權啟用前不會下單",
+          "帳號密碼、API 金鑰只保存在這台電腦（Windows 加密保存），畫面上只顯示遮罩與末 4 碼"
+        ],
+        "features": [
+          "接收已授權策略的訊號，自動對凱基期貨與證券帳號下單；期貨與證券帳戶可同時啟用",
+          "「設定」頁：填入凱基帳號與密碼、匯入憑證、輸入策略授權 API 金鑰與軟體授權碼，並可逐一設定每個策略的部位換算（期貨為倍率；證券可選倍率或每張金額）",
+          "儀表板一眼看出每個帳號的權益數、未實現損益，以及「庫存＋在途＝策略」是否對得上；對不上會標出差幾筆",
+          "帳號明細可手動下單、平倉、全部平倉，對策略部位差異「帳號補單」，並可對期貨委託減少口數或刪單",
+          "下單前的保護：同一訊號不重複下單、庫存對帳未完成時暫停自動下單、超過上限口數時只縮減不擴大、送單結果不明時暫停並通知",
+          "每次開啟 QtTrade 時由啟動器檢查並套用新版本"
+        ],
+        "improvements": [
+          "開啟後主畫面立即出現，帳號登入券商完成前，碰得到下單或部位的功能會先鎖住並寫明原因（例如「登入中」）",
+          "帳號程序異常結束會自動重新啟動並逐步拉長間隔，反覆失敗時停止並通知，避免一直重登券商",
+          "主要功能可用鍵盤操作；畫面放大到 200% 或視窗很窄時，文字會換行而不是被截斷"
+        ],
+        "fixes": [
+          "無（第一個版本）"
+        ],
+        "knownIssues": [
+          "證券帳戶的手動賣出暫時無法從 QtTrade 送出，請改用凱基 App；自動下單在券商庫存查詢沒有回應時會暫停，不會在不知道庫存的情況下送單",
+          "策略剛建立、平台上尚無任何部位時，部分訊號可能不會下單；請先確認儀表板「策略」部位是否正確，有疑問請聯繫管理員"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.0.0.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223476312,
+          "sha256": "85e02a3db4921f90a0c8c6bb72fe3155c4dd34079429899ef29ed90aa76d50eb",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.0.0/Setup_QtTrade_kgi_v1.0.0.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.0.0.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 239561494,
+          "sha256": "041f2214ae90bf4576404e9b6580251b9a02101b1f6dd686cd8d51d601bcbd7c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.0.0/QtTrade_kgi_v1.0.0.zip"
+        }
+      ]
+    }
+  ]
+}

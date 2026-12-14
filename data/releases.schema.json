@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://projectontitan.github.io/QtOrderRelease/data/releases.schema.json",
+  "title": "發布紀錄",
+  "description": "單一產品的發布中心內容與更新清單的資料來源，每個產品各有一份。跨欄位規則由 release-model.js 的 checkReleaseRules 檢查。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "product",
+    "releases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 4
+    },
+    "mock": {
+      "type": "boolean",
+      "description": "true 時頁面頂端顯示「模擬資料」提示，且部署時加上 noindex。放上正式資料後移除或設為 false。"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "本檔最後一次修改的時間，顯示在頁面上的「資料更新」。"
+    },
+    "minimumVersions": {
+      "type": "object",
+      "description": "各券商的最低支援版本：本機版本低於它時，啟動器會強制更新到該券商最新的穩定版。必須是包含該券商的未撤回穩定版；該券商有任何版本時必填。",
+      "propertyNames": {
+        "$ref": "#/$defs/brokerCode"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/version"
+      }
+    },
+    "product": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "qtorder",
+            "qttrade"
+          ],
+          "description": "產品識別，決定這份發布紀錄可用的券商、下載檔名與 tag 前綴。省略時預設為 qtorder。"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repositoryUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "requirements": {
+          "type": "array",
+          "description": "所有客戶都適用的系統需求，每項一行純文字。",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "brokerRequirements": {
+          "type": "array",
+          "description": "各券商額外的前置條件。",
+          "items": {
+            "type": "object",
+            "required": [
+              "brokerName",
+              "items"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "brokerName": {
+                "type": "string",
+                "description": "券商中文名稱，直接顯示為該區塊的標題，例如「台新證券」；不是券商代碼。",
+                "minLength": 1
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "type": "array",
+          "description": "各券商需要另外安裝的必要元件清單。",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "brokers",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string",
+                "description": "用途，一句話。",
+                "minLength": 1
+              },
+              "brokers": {
+                "type": "array",
+                "description": "需要這個元件的券商。",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/brokerCode"
+                }
+              },
+              "url": {
+                "type": "string",
+                "description": "官方載點，只接受 https。",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            }
+          }
+        }
+      }
+    },
+    "releases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/release"
+      }
+    }
+  },
+  "$defs": {
+    "version": {
+      "type": "string",
+      "description": "純數字三段版本號，不得有前導零或預覽標記。",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+    },
+    "release": {
+      "type": "object",
+      "required": [
+        "version",
+        "channel",
+        "publishedAt",
+        "assets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "channel": {
+          "enum": [
+            "preview",
+            "stable"
+          ],
+          "description": "目前所在的發布通道。晉升時由 preview 改為 stable 並填入 promotedAt。"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "第一次發布的時間：一般版本是發布到預覽版的時間，緊急修正是直接發布為穩定版的時間。"
+        },
+        "promotedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "晉升為穩定版的時間。只有晉升過的穩定版才有。"
+        },
+        "withdrawn": {
+          "type": "object",
+          "description": "撤回資訊。有此欄位代表已撤回：保留在歷程中但不再提供下載。",
+          "required": [
+            "at",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "summary": {
+          "type": "string",
+          "description": "一句話摘要，顯示在頁面上，也作為更新清單的 description 顯示在啟動器的更新提示。"
+        },
+        "releaseUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "對應的 GitHub Release 頁面。"
+        },
+        "sourceCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "description": "40 碼十六進位建置識別碼。"
+        },
+        "requiresInstaller": {
+          "type": "boolean",
+          "description": "標記此版本需要重新執行安裝程式。"
+        },
+        "notes": {
+          "$ref": "#/$defs/notes"
+        },
+        "assets": {
+          "type": "array",
+          "description": "每個包含的券商各有安裝程式與更新套件：一家 2 個，最多三家 6 個。",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "object",
+      "description": "版本說明，依類型分組；每項一行寫給客戶看的純文字，可用反引號標示程式碼或檔名。",
+      "additionalProperties": false,
+      "properties": {
+        "upgradeNotes": {
+          "$ref": "#/$defs/noteItems",
+          "description": "升級須知"
+        },
+        "features": {
+          "$ref": "#/$defs/noteItems",
+          "description": "新功能"
+        },
+        "improvements": {
+          "$ref": "#/$defs/noteItems",
+          "description": "改善"
+        },
+        "fixes": {
+          "$ref": "#/$defs/noteItems",
+          "description": "修正"
+        },
+        "knownIssues": {
+          "$ref": "#/$defs/noteItems",
+          "description": "已知問題"
+        }
+      }
+    },
+    "noteItems": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "size",
+        "sha256",
+        "url",
+        "brokerCode"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "installer",
+            "update"
+          ],
+          "description": "installer＝安裝程式（客戶第一次安裝用），update＝更新套件（啟動器自動更新用，無法單獨安裝）。"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "位元組數"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "brokerCode": {
+          "$ref": "#/$defs/brokerCode"
+        }
+      }
+    },
+    "brokerCode": {
+      "enum": [
+        "taishin",
+        "zf-mega",
+        "capital",
+        "kgi"
+      ],
+      "description": "小寫券商代碼，各產品可用清單由 release-model.js 檢查。"
+    }
+  }
+}
