@@ -4,9 +4,9 @@
   "mock": false,
   "generatedAt": "2026-12-14T23:10:44+08:00",
   "minimumVersions": {
-    "taishin": "1.6.17",
-    "zf-mega": "1.6.17",
-    "capital": "1.6.17"
+    "taishin": "1.6.19",
+    "zf-mega": "1.6.19",
+    "capital": "1.6.19"
   },
   "product": {
     "name": "QtOrder",
