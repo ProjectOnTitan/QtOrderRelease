@@ -2,7 +2,7 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-14T02:02:16+08:00",
+  "generatedAt": "2026-12-14T21:24:41+08:00",
   "minimumVersions": {
     "kgi": "1.0.0"
   },
@@ -26,6 +26,64 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.2.0",
+      "channel": "preview",
+      "publishedAt": "2026-12-14T21:24:41+08:00",
+      "sourceCommit": "5856654b6558cafc1460120bc781d08445e6a822",
+      "summary": "證券訊號單可選市價、漲跌停價限價或讓利限價，新增證券部位同步與補單、逐策略啟停；期貨未成交差額由系統自動補單，啟動器改隨更新套件一起更新。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.2.0",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝：啟動器會隨這次更新一起換新，第一次開啟新版時自動完成",
+          "證券帳號的「訊號整股限價」勾選改為「委託價格」選項：原本有勾選的帳號會變成「漲跌停價限價」，沒勾選的變成「市價」，升級後可到帳號設定確認"
+        ],
+        "features": [
+          "證券訊號單與補單可選委託價格：市價、漲跌停價限價（買進掛漲停、賣出掛跌停），或讓利限價（以訊號價加減 0.1–9.9% 或 1–50 檔）；限價一律夾在交易所公告的當日漲跌停之內",
+          "策略頁新增證券部位同步：列出帳上與策略目標不一致的股票，可直接補單",
+          "證券訊號因數量跳動過大被暫停時，可在策略頁確認放行或取消",
+          "設定 › 授權可以逐一啟用或停用策略；證券倍率可填小數（例如 0.5 倍）；數量跳動門檻可調整",
+          "期貨訊號單沒有完全成交（退單、IOC 未成交）時，系統會在委託結束後自動重算補單；同一商品 60 秒內最多補 2 次，超過會通知並停止",
+          "帳號明細可以一次刪除清單中所有未成交委託",
+          "設定 › 系統新增系統資訊：顯示目前版本與發布中心的最新版本，可產生診斷檔（放在桌面，已遮蔽個資）；自動更新後會以系統通知告知結果",
+          "證券策略到期或下架時，若帳上仍有它的部位，會提醒你列出的股票與股數"
+        ],
+        "improvements": [
+          "證券改用交易所公告的漲跌停價檢查與定價，不再以訊號價 ±10% 推算，避免接近漲跌停時被退單",
+          "改了證券倍率或每張金額後，策略目標立即重算，不必重新開啟；每張金額取不到價格時會發出警告",
+          "已處理的訊號會保留 24 小時，QtTrade 重新開啟後也不會重複處理同一則訊號",
+          "對凱基的查詢改為排隊送出，避免查詢太頻繁被券商拒絕",
+          "運作中的帳號，狀態燈會有脈動效果"
+        ],
+        "fixes": [
+          "證券委託成交後仍顯示未成交，或同一筆成交被算成兩次",
+          "證券庫存有零股時，可賣股數被多算",
+          "期貨退單在委託表疊成同一列、委託量顯示 0"
+        ],
+        "knownIssues": [
+          "啟動器隨更新自動換新、收盤後自動重新開啟與自動更新流程，尚未在所有電腦環境驗證；若沒有自動重新開啟，請手動開啟 QtTrade",
+          "證券讓利限價與證券部位同步補單尚未經實際委託驗證，本版先以預覽版提供"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.2.0.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223147523,
+          "sha256": "f106b3d8ae4445369c61c6c0f8b64058d23d6c44160a73c7535f4331ae3d97ae",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.2.0/Setup_QtTrade_kgi_v1.2.0.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.2.0.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 298874798,
+          "sha256": "d344c50f118f7379b63a048ecab23c9dcbfdc3f9f86d57b61a3b0515abc4a12f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.2.0/QtTrade_kgi_v1.2.0.zip"
+        }
+      ]
+    },
     {
       "version": "1.1.0",
       "channel": "preview",
