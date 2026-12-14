@@ -2,7 +2,7 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-14T21:24:41+08:00",
+  "generatedAt": "2026-12-14T23:09:27+08:00",
   "minimumVersions": {
     "kgi": "1.0.0"
   },
@@ -28,7 +28,7 @@
   "releases": [
     {
       "version": "1.2.0",
-      "channel": "preview",
+      "channel": "stable",
       "publishedAt": "2026-12-14T21:24:41+08:00",
       "sourceCommit": "5856654b6558cafc1460120bc781d08445e6a822",
       "summary": "證券訊號單可選市價、漲跌停價限價或讓利限價，新增證券部位同步與補單、逐策略啟停；期貨未成交差額由系統自動補單，啟動器改隨更新套件一起更新。",
@@ -82,7 +82,8 @@
           "sha256": "d344c50f118f7379b63a048ecab23c9dcbfdc3f9f86d57b61a3b0515abc4a12f",
           "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.2.0/QtTrade_kgi_v1.2.0.zip"
         }
-      ]
+      ],
+      "promotedAt": "2026-12-14T23:09:27+08:00"
     },
     {
       "version": "1.1.0",
