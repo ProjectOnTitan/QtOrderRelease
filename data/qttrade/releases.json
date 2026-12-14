@@ -31,12 +31,10 @@
       "channel": "preview",
       "publishedAt": "2026-12-14T02:02:16+08:00",
       "sourceCommit": "a63a07ebd9d870f88d7059c0e8aadf72855d7063",
-      "requiresInstaller": true,
       "summary": "期貨下單改以策略目標部位為準並自動補上差額，可選大台／小台／微台下單；新增收盤後自動重開與自動更新開關，補上多項證券與期貨的下單保護。",
       "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.1.0",
       "notes": {
         "upgradeNotes": [
-          "這一版更新了啟動器，請到發布中心下載安裝程式重新安裝；設定與資料會保留",
           "**期貨下單量的算法改變**：下單量不再是「訊號這次與上次的差」，而是「同一商品所有策略的目標部位 − 帳上實際部位」。升級後第一次開始下單前，請先到「策略」頁確認帳上的期貨部位與策略目標一致，否則下一則訊號會把差額一次下出去",
           "有啟用證券帳戶時，下午自動關閉的時間由 13:50 改為 14:35"
         ],
