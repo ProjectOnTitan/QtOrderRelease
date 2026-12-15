@@ -2,7 +2,7 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-14T23:46:57+08:00",
+  "generatedAt": "2026-12-15T23:41:09+08:00",
   "minimumVersions": {
     "kgi": "1.3.0"
   },
@@ -26,6 +26,49 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.4.0",
+      "channel": "preview",
+      "publishedAt": "2026-12-15T23:41:09+08:00",
+      "sourceCommit": "ab838c7fcda73ff1a9c8fd9cc3a0efbc4f5e5a35",
+      "summary": "主控台常駐系統匣，關閉視窗可選擇背景執行；每日可下單額度確認改為自動跳出；設定頁依功能拆到各主頁籤並改名為「系統」。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.4.0",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝，啟動器會自動完成更新",
+          "原「設定」頁改名為「系統」：帳號設定移到「帳號」頁，策略授權金鑰與訊號連線移到「策略」頁，軟體授權與通知在「系統」頁"
+        ],
+        "features": [
+          "主控台啟動後在右下角系統匣常駐 QtTrade 圖示，點一下即可叫回視窗",
+          "關閉視窗時可選擇「停止下單機」「背景執行」或「取消」；背景執行會把視窗收到系統匣，下單機繼續運作",
+          "證券帳號登入且查到資金後，自動跳出每日可下單額度確認：30 秒內按「是」才允許買進，按「否」或逾時只暫停買進、賣出照常"
+        ],
+        "improvements": [
+          "背景執行時不再出現 QtTrade.Host.exe 等命令提示視窗",
+          "帳密已保存且登入成功時，帳號設定只顯示遮罩後的帳號與憑證狀態，要修改時按「重設」",
+          "已生效的軟體授權碼與策略授權金鑰只顯示前後幾碼，要更換時再展開輸入框",
+          "系統日誌預設高度減半，主畫面可顯示更多內容"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.4.0.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223136392,
+          "sha256": "969bde4f05a061eac9378754baf12736d37736bcbad0db437edc3991567705c9",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.4.0/Setup_QtTrade_kgi_v1.4.0.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.4.0.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 298878558,
+          "sha256": "e21401aa2c92c37c23aab9d53adf9f835c6dfdc6851d8bb88e7ca6c5419e3cc9",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.4.0/QtTrade_kgi_v1.4.0.zip"
+        }
+      ]
+    },
     {
       "version": "1.3.0",
       "channel": "stable",
