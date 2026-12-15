@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-14T23:10:44+08:00",
+  "generatedAt": "2026-12-15T23:59:34+08:00",
   "minimumVersions": {
     "taishin": "1.6.19",
     "zf-mega": "1.6.19",
@@ -69,6 +69,80 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.20",
+      "channel": "preview",
+      "publishedAt": "2026-12-15T23:59:34+08:00",
+      "sourceCommit": "64f204a6c1ec7642763041c12a7c7d17698579d3",
+      "summary": "下單機常駐系統匣，關閉視窗可選擇背景執行；每日可下單額度確認改為同一天有效；策略面板新增「啟用Line通知」欄，待處理事項可一鍵開啟對應設定。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.20",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝，啟動器會自動完成更新。"
+        ],
+        "features": [
+          "下單機啟動後在右下角系統匣常駐 QtOrder 圖示，點一下即可叫回視窗。",
+          "關閉視窗時可選擇「停止下單機」「背景執行」或「取消」；背景執行會把視窗收到系統匣，下單機繼續接收訊號與下單。每日重啟不受影響。",
+          "策略面板新增「啟用Line通知」欄，顯示您在 LINE 設定的通知開關；策略要不要跟單仍以本機的「啟用」為準。",
+          "今日面板的待處理事項可直接按設定路徑，一鍵開啟對應的設定分頁。"
+        ],
+        "improvements": [
+          "每日可下單額度確認改為同一天有效：券商連線閃斷重連或儲存其他設定，不再重新跳出確認或取消「自動下單」。",
+          "策略面板的「策略授權」欄改為「到期日」，只顯示剩餘天數；「同步狀態」改名為「同步」。",
+          "今日面板的捷徑移除「立即更新帳務」，帳務由定期同步自動更新。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.20.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 22914580,
+          "sha256": "fbbc608778533c3c79a8a311d81fd2d4b41f03ffd61fb6c840c865b40b11bc4d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.20/Setup_QtOrder_taishin_v1.6.20.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.20.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 23056506,
+          "sha256": "fc384d80f8676351c612546a8f97df883d57606ba8e860dfa090ec0b1ee596b0",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.20/QtOrder_taishin_v1.6.20.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.20.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 17928807,
+          "sha256": "58325ff997707c01bb1e1be4ee5f2b4a82cc7bbbb4fd2b5c772d90445c93bfea",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.20/Setup_QtOrder_zf-mega_v1.6.20.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.20.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 16894188,
+          "sha256": "6af35816a6a60f6689ddf7ecf06740ce09f35fe96eb3fa0792708849810143fa",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.20/QtOrder_zf-mega_v1.6.20.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.20.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 26614222,
+          "sha256": "c6b19dfbc54714b4eb081a55f18435f70ed66afce6e459b54a7abcbdab52a6da",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.20/Setup_QtOrder_capital_v1.6.20.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.20.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 27750284,
+          "sha256": "7743758fb2419f5ae2191589df9f23ef62fb1602558a18431bbc916e7bbb11b5",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.20/QtOrder_capital_v1.6.20.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.19",
       "channel": "stable",
