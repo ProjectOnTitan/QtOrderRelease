@@ -15,6 +15,14 @@ QtOrder 與 QtTrade 的官方發布中心，透過 GitHub Pages 提供最新版�
 | QtOrder | `taishin`、`zf-mega`、`capital` | `data/releases.json` | `update.json` | `v` |
 | QtTrade | `kgi` | `data/qttrade/releases.json` | `qttrade/update.json` | `qttrade-v` |
 
+每個版本、每家券商的下載檔案：
+
+| 種類 | 檔名 | 用途 |
+| --- | --- | --- |
+| 安裝程式（`installer`） | `Setup_<產品>_<券商>_v<版本>.exe` | 第一次安裝建議使用，會自動安裝必要元件並建立捷徑 |
+| Zip 版（`portable`，選填） | `<產品>_<券商>_v<版本>_portable.zip` | 免安裝，解壓縮後即可使用，之後同樣自動更新 |
+| 更新套件（`update`） | `<產品>_<券商>_v<版本>.zip` | 供啟動器自動更新使用，無法單獨安裝；更新清單只指向它 |
+
 ## 本機開發與驗證
 
 需要 Node.js 22 以上版本：
