@@ -2,7 +2,7 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-15T23:41:09+08:00",
+  "generatedAt": "2026-12-17T07:38:31+08:00",
   "minimumVersions": {
     "kgi": "1.3.0"
   },
@@ -26,6 +26,57 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.5.0",
+      "channel": "preview",
+      "publishedAt": "2026-12-17T07:38:31+08:00",
+      "sourceCommit": "ec96ae9e2c04d8019576cec7b629bb652ccb8320",
+      "summary": "發布中心新增 Zip 版（免安裝）下載；第一次登入時自動檢查並協助註冊凱基簽章元件；期貨結算日 14:00 起改用次月合約。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.5.0",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝，啟動器會自動完成更新",
+          "已用安裝程式安裝的電腦，凱基簽章元件已註冊，登入流程不變"
+        ],
+        "features": [
+          "發布中心除了安裝程式，另外提供 Zip 版（免安裝）：解壓縮後執行 `QtTradeLauncher.exe` 即可使用，之後同樣自動更新",
+          "按「登入」或「開始下單」時，若這台電腦還沒有註冊凱基簽章元件，會先說明並請您確認，在 Windows 詢問是否允許變更時選「是」即可完成註冊並繼續登入",
+          "開啟主控台自動登入時若缺少凱基簽章元件，不再空等登入逾時，改停在待開始並提示按「登入」完成註冊"
+        ],
+        "fixes": [
+          "期貨結算日 14:00 起改用次月合約，避免收盤前送出已到期合約的委託被券商退單；換月期間找不到次月合約時直接拒單並說明原因"
+        ],
+        "improvements": [
+          "系統日誌欄位順序改為時間、等級、來源、訊息，掃視警告與錯誤更容易"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.5.0.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223147596,
+          "sha256": "2b795c0d61461140e26b48e7d9337a45650b04e3157cb77c27d2a65a16001fa3",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.5.0/Setup_QtTrade_kgi_v1.5.0.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.5.0.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 298911321,
+          "sha256": "b563364cb85bbcd7f12cebabc441a46ca05c965bd9215e1f6330addf0489fcd5",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.5.0/QtTrade_kgi_v1.5.0.zip"
+        },
+        {
+          "name": "QtTrade_kgi_v1.5.0_portable.zip",
+          "brokerCode": "kgi",
+          "kind": "portable",
+          "size": 298935004,
+          "sha256": "7a40d43869d37aa8b08f58504b03c644eaa857b9d626057cc138a26d736eaec5",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.5.0/QtTrade_kgi_v1.5.0_portable.zip"
+        }
+      ]
+    },
     {
       "version": "1.4.0",
       "channel": "preview",
