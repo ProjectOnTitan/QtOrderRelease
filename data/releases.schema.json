@@ -220,9 +220,9 @@
         },
         "assets": {
           "type": "array",
-          "description": "每個包含的券商各有安裝程式與更新套件：一家 2 個，最多三家 6 個。",
+          "description": "每個包含的券商各有安裝程式與更新套件，可另有一個 Zip 版（免安裝）：一家 2～3 個，最多三家 9 個。",
           "minItems": 2,
-          "maxItems": 6,
+          "maxItems": 9,
           "items": {
             "$ref": "#/$defs/asset"
           }
@@ -282,9 +282,10 @@
         "kind": {
           "enum": [
             "installer",
-            "update"
+            "update",
+            "portable"
           ],
-          "description": "installer＝安裝程式（客戶第一次安裝用），update＝更新套件（啟動器自動更新用，無法單獨安裝）。"
+          "description": "installer＝安裝程式（客戶第一次安裝用），update＝更新套件（啟動器自動更新用，無法單獨安裝），portable＝Zip 版（免安裝，解壓即可使用，選填）。"
         },
         "size": {
           "type": "integer",

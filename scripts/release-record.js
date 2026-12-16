@@ -19,7 +19,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
-  PRODUCTS, assetName, brokersOf, checkReleaseRules, compareVersions, includesBroker, isVersion, isWithdrawn, latestStable, productOf, tagOf,
+  OPTIONAL_ASSET_KINDS, PRODUCTS, REQUIRED_ASSET_KINDS, assetName, brokersOf, checkReleaseRules, compareVersions, includesBroker, isVersion, isWithdrawn,
+  latestStable, productOf, tagOf,
 } from '../assets/js/release-model.js';
 import { validateReleaseData } from './validate.js';
 
@@ -147,7 +148,7 @@ function checkPublishable(base, { version, channel, brokers }) {
 }
 
 function placeholderAssets(product, version, brokers) {
-  return brokers.flatMap((broker) => ['installer', 'update'].map((kind) => ({
+  return brokers.flatMap((broker) => REQUIRED_ASSET_KINDS.map((kind) => ({
     brokerCode: broker, kind, name: assetName(product, kind, broker, version),
     size: 1, sha256: '0'.repeat(64), url: 'https://example.invalid/placeholder',
   })));
@@ -221,7 +222,8 @@ export function applyComponents(data, components, { at = taipeiNow() } = {}) {
 }
 
 /* 新增一個版本，只取指定券商的交付檔案。
- * assetsJson 格式：{ version, assets: [{ brokerCode, name, kind, size, sha256 }] }。
+ * assetsJson 格式：{ version, assets: [{ brokerCode, name, kind, size, sha256 }] }；
+ * 每家必須有 installer 與 update，portable（Zip 版）有才寫入。
  * 若提供 components，一併更新必要元件清單。 */
 export function publishRelease(data, { version, channel, sourceCommit, brokers, notesMarkdown, assetsJson, baseUrl, components, at = taipeiNow() }) {
   const product = productOf(data);
@@ -237,16 +239,26 @@ export function publishRelease(data, { version, channel, sourceCommit, brokers, 
   if (assetsJson.assets.some((asset) => asset?.brokerCode === undefined)) {
     fail('assets.json 的每個檔案都必須有 brokerCode（舊格式的 broker 欄位已不接受）：請以新版打包腳本重新打包');
   }
+  const toAsset = (broker, kind, asset) => {
+    if (!Number.isSafeInteger(asset.size) || asset.size <= 0 || !/^[0-9a-f]{64}$/.test(asset.sha256)) fail('assets.json 缺少有效大小或雜湊');
+    if (asset.name !== assetName(product, kind, broker, version)) fail('下載檔名與產品、券商、版本或檔案種類不符');
+    return { name: asset.name, brokerCode: broker, kind, size: asset.size, sha256: asset.sha256, url: `${baseUrl.replace(/\/$/, '')}/${encodeURIComponent(asset.name)}` };
+  };
   const assets = selected.flatMap((broker) => {
     if (!assetsJson.assets.some((asset) => asset.brokerCode === broker)) fail(`assets.json 沒有 ${broker} 的檔案：這次打包沒有包含它`);
-    return ['installer', 'update'].map((kind) => {
-      const matches = assetsJson.assets.filter((asset) => asset.brokerCode === broker && asset.kind === kind);
+    const matchesOf = (kind) => assetsJson.assets.filter((asset) => asset.brokerCode === broker && asset.kind === kind);
+    const required = REQUIRED_ASSET_KINDS.map((kind) => {
+      const matches = matchesOf(kind);
       if (matches.length !== 1) fail(`assets.json 的 ${broker}/${kind} 必須恰好一個`);
-      const asset = matches[0];
-      if (!Number.isSafeInteger(asset.size) || asset.size <= 0 || !/^[0-9a-f]{64}$/.test(asset.sha256)) fail('assets.json 缺少有效大小或雜湊');
-      if (asset.name !== assetName(product, kind, broker, version)) fail('下載檔名與產品、券商、版本或檔案種類不符');
-      return { name: asset.name, brokerCode: broker, kind, size: asset.size, sha256: asset.sha256, url: `${baseUrl.replace(/\/$/, '')}/${encodeURIComponent(asset.name)}` };
+      return toAsset(broker, kind, matches[0]);
     });
+    // Zip 版（免安裝）選填：打包結果有才寫入
+    const optional = OPTIONAL_ASSET_KINDS.flatMap((kind) => {
+      const matches = matchesOf(kind);
+      if (matches.length > 1) fail(`assets.json 的 ${broker}/${kind} 最多一個`);
+      return matches.map((asset) => toAsset(broker, kind, asset));
+    });
+    return [...required, ...optional];
   });
   return addRelease(base, { version, channel, sourceCommit, at, summary, requiresInstaller, notes, assets });
 }

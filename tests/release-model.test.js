@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import {
-  PRODUCTS, brokersOf, buildUpdateManifest, checkReleaseRules, compareVersions, latestPreview, latestStable, minInstallerVersion, productOf,
+  PRODUCTS, assetName, brokersOf, buildUpdateManifest, checkReleaseRules, compareVersions, latestPreview, latestStable, minInstallerVersion, productOf,
 } from '../assets/js/release-model.js';
 import { validateReleaseData } from '../scripts/validate.js';
 
@@ -152,7 +152,7 @@ describe('發布紀錄驗證', () => {
   it('拒絕預覽標記與不認得的檔案種類', () => {
     const data = structuredClone(mock);
     data.releases[0].version = '1.8.0-preview.1';
-    data.releases[1].assets[1].kind = 'portable';
+    data.releases[1].assets[1].kind = 'source';
     assert.equal(validateReleaseData(data, schema).length, 2);
   });
 
@@ -221,6 +221,41 @@ describe('發布紀錄驗證', () => {
     const data = record([release('1.0.0', 'stable')]);
     data.releases[0].assets[1].kind = 'installer';
     assert.ok(checkReleaseRules(data).some((error) => /update/.test(error)));
+  });
+
+  it('Zip 版（免安裝）選填，每家最多一個，不能取代安裝程式或更新套件', () => {
+    const withPortable = (brokers = BROKERS) => {
+      const data = record([release('1.0.0', 'stable')]);
+      for (const broker of brokers) {
+        data.releases[0].assets.push({
+          name: assetName(PRODUCTS.qtorder, 'portable', broker, '1.0.0'), kind: 'portable', brokerCode: broker,
+          size: 2048, sha256: 'e'.repeat(64), url: `https://example.test/${broker}-portable.zip`,
+        });
+      }
+      return data;
+    };
+
+    // 三家都帶 Zip 版共 9 個檔案，通過 schema 與跨欄位規則；只有部分券商帶也可以
+    assert.deepEqual(validateReleaseData(withPortable(), schema), []);
+    assert.deepEqual(validateReleaseData(withPortable(['capital']), schema), []);
+
+    const twice = withPortable(['taishin']);
+    twice.releases[0].assets.push({ ...twice.releases[0].assets.at(-1), name: 'other.zip' });
+    assert.ok(checkReleaseRules(twice).some((error) => /taishin 最多只能有一個 portable/.test(error)));
+
+    const tooMany = withPortable();
+    tooMany.releases[0].assets.push({ ...tooMany.releases[0].assets.at(-1), name: 'extra.zip' });
+    assert.ok(validateReleaseData(tooMany, schema).length > 0);
+
+    const replaced = withPortable(['taishin']);
+    replaced.releases[0].assets = replaced.releases[0].assets.filter((asset) => !(asset.brokerCode === 'taishin' && asset.kind === 'installer'));
+    assert.ok(checkReleaseRules(replaced).some((error) => /taishin 必須剛好有一個 installer/.test(error)));
+  });
+
+  it('Zip 版的檔名與更新套件區分', () => {
+    assert.equal(assetName(PRODUCTS.qtorder, 'portable', 'taishin', '1.6.21'), 'QtOrder_taishin_v1.6.21_portable.zip');
+    assert.equal(assetName(PRODUCTS.qttrade, 'portable', 'kgi', '1.5.0'), 'QtTrade_kgi_v1.5.0_portable.zip');
+    assert.equal(assetName(PRODUCTS.qtorder, 'update', 'taishin', '1.6.21'), 'QtOrder_taishin_v1.6.21.zip');
   });
 
   it('還沒有任何版本時不要求最低支援版本', () => {

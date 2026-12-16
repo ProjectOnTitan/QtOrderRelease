@@ -231,6 +231,39 @@ describe('打包結果', () => {
       /assets\.json 沒有 capital 的檔案/);
   });
 
+  it('打包結果有 Zip 版時一併寫入，更新清單仍只指向更新套件', () => {
+    const packaged = assetsJson('1.6.0');
+    for (const broker of BROKERS) {
+      packaged.assets.push({ brokerCode: broker, name: `QtOrder_${broker}_v1.6.0_portable.zip`, kind: 'portable', size: 60000000, sha256: 'e'.repeat(64) });
+    }
+    const data = publish(mock, '1.6.0', 'stable', { brokers: ['taishin', 'capital'], packaged, at: day(4) });
+    const portable = data.releases[0].assets.filter((asset) => asset.kind === 'portable');
+    assert.deepEqual(portable.map((asset) => asset.brokerCode), ['taishin', 'capital']);
+    assert.equal(portable[0].url, `${baseUrl('1.6.0')}/QtOrder_taishin_v1.6.0_portable.zip`);
+    assert.deepEqual(validateReleaseData(data, schema), []);
+    assert.match(buildUpdateManifest(data).brokers.taishin.stable.url, /QtOrder_taishin_v1\.6\.0\.zip$/);
+  });
+
+  it('打包結果沒有 Zip 版時與先前相同', () => {
+    const data = firstRelease();
+    assert.equal(data.releases[0].assets.some((asset) => asset.kind === 'portable'), false);
+    assert.equal(data.releases[0].assets.length, BROKERS.length * 2);
+  });
+
+  it('Zip 版的檔名、大小、雜湊不符或重複時拒絕', () => {
+    const portable = { brokerCode: 'taishin', name: 'QtOrder_taishin_v1.6.0_portable.zip', kind: 'portable', size: 60000000, sha256: 'e'.repeat(64) };
+    for (const extra of [
+      [{ ...portable, name: 'QtOrder_taishin_v1.6.0.zip' }],
+      [{ ...portable, size: 0 }],
+      [{ ...portable, sha256: 'bad' }],
+      [portable, { ...portable }],
+    ]) {
+      const packaged = assetsJson('1.6.0');
+      packaged.assets.push(...extra);
+      assert.throws(() => publish(mock, '1.6.0', 'stable', { packaged, at: day(4) }));
+    }
+  });
+
   it('缺檔、重複種類、錯版本檔名、錯大小或雜湊皆在記錄發布前拒絕', () => {
     for (const change of [
       assets => assets.pop(),

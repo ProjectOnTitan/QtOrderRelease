@@ -46,9 +46,17 @@ export function productOf(data) {
 }
 
 export const tagOf = (product, version) => `${product.tagPrefix}${version}`;
-export const assetName = (product, kind, broker, version) => (kind === 'installer'
-  ? `Setup_${product.name}_${broker}_v${version}.exe`
-  : `${product.name}_${broker}_v${version}.zip`);
+
+/* 下載檔案的種類：每家必須各有一個安裝程式與更新套件；Zip 版（免安裝）選填，最多一個，
+ * 較早的版本沒有 Zip 版。 */
+export const REQUIRED_ASSET_KINDS = ['installer', 'update'];
+export const OPTIONAL_ASSET_KINDS = ['portable'];
+const ASSET_FILE_NAMES = {
+  installer: (product, broker, version) => `Setup_${product.name}_${broker}_v${version}.exe`,
+  update: (product, broker, version) => `${product.name}_${broker}_v${version}.zip`,
+  portable: (product, broker, version) => `${product.name}_${broker}_v${version}_portable.zip`,
+};
+export const assetName = (product, kind, broker, version) => ASSET_FILE_NAMES[kind](product, broker, version);
 export const findAsset = (release, kind, broker) => release.assets.find((asset) => asset.kind === kind && asset.brokerCode === broker) ?? null;
 
 /* 每個版本包含的券商由下載檔案推導，不另存欄位。
@@ -131,9 +139,14 @@ export function checkReleaseRules(data) {
     const included = brokersOf(release);
     if (!included.length) errors.push(`${label}：至少要包含一家券商的下載檔案`);
     for (const broker of included) {
-      for (const kind of ['installer', 'update']) {
-        const count = release.assets.filter((asset) => asset.kind === kind && asset.brokerCode === broker).length;
+      const countOf = (kind) => release.assets.filter((asset) => asset.kind === kind && asset.brokerCode === broker).length;
+      for (const kind of REQUIRED_ASSET_KINDS) {
+        const count = countOf(kind);
         if (count !== 1) errors.push(`${label}：${broker} 必須剛好有一個 ${kind} 下載檔案，目前有 ${count} 個`);
+      }
+      for (const kind of OPTIONAL_ASSET_KINDS) {
+        const count = countOf(kind);
+        if (count > 1) errors.push(`${label}：${broker} 最多只能有一個 ${kind} 下載檔案，目前有 ${count} 個`);
       }
     }
     if (new Set(release.assets.map((asset) => asset.name)).size !== release.assets.length) errors.push(`${label}：下載檔名重複`);
