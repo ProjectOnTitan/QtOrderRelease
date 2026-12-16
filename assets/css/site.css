@@ -580,6 +580,16 @@ html:has(.productnav:not([hidden])) { --subnav-h: 53px; }
   margin-top: 28px;
 }
 .channel-card__file { color: var(--text-secondary); font-size: 0.875rem; }
+/* Zip 版是次要選項：文字連結＋檔案資訊，窄卡片時自動換行 */
+.channel-card__alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 8px;
+  margin: 4px 0 0;
+}
+.channel-card__alt .text-link { gap: 6px; font-size: 0.9375rem; }
 
 /* 上半部：通道與下載；下半部：這個版本的細節。下半部以 margin-top: auto 貼底，兩張卡片的分隔線才會對齊 */
 .channel-card__main {

@@ -25,6 +25,7 @@
   <svg xmlns="http://www.w3.org/2000/svg" hidden>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
     <symbol id="i-package" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><path d="M10 12v-1"/><path d="M10 18v-2"/><path d="M10 7V6"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15.5 22H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v16a2 2 0 0 0 .274 1.01"/><circle cx="10" cy="20" r="2"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
@@ -227,6 +228,51 @@
                 </li>
               </ol>
             </details>
+            <details class="install-card install-steps" data-portable-steps hidden>
+              <summary>
+                <h3>Zip 版（免安裝）步驟</h3>
+                <span class="install-steps__indicator"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+              </summary>
+              <p class="install-card__lead">不方便執行安裝程式時使用。Zip 版不會自動安裝必要元件、也不會建立桌面捷徑；同一家券商請擇一使用安裝版或 Zip 版。</p>
+              <ol class="steps" role="list">
+                <li>
+                  <div class="steps__body">
+                    <strong>核對檔案</strong>：在 Zip 檔所在的資料夾開啟 PowerShell，執行下列指令，並與本頁「Zip 版 SHA-256」比對：
+                    <div class="codeblock">
+                      <code data-portable-hash-command>Get-FileHash .\QtOrder_&lt;券商識別&gt;_v&lt;版本&gt;_portable.zip -Algorithm SHA256</code>
+                      <button class="icon-btn" data-copy-portable-command type="button" aria-label="複製 Zip 版的核對指令">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="steps__body">
+                    <strong>解除封鎖</strong>：在 Zip 檔按右鍵 →「內容」→ 勾選「解除封鎖」→「確定」，或在 PowerShell 執行 <code>Unblock-File .\&lt;Zip 檔名&gt;</code>。沒有解除封鎖時，Windows 會在每個程式開啟時跳出警告。
+                  </div>
+                </li>
+                <li>
+                  <div class="steps__body">
+                    <strong>解壓縮</strong>：解壓縮到一般使用者可以寫入的資料夾，建議 <code>C:\QtOrder\&lt;券商識別&gt;</code>；請勿放在 <code>C:\Program Files</code>，否則無法自動更新。
+                  </div>
+                </li>
+                <li>
+                  <div class="steps__body">
+                    <strong>安裝必要元件</strong>：依上方「必要元件」表格，從官方載點安裝這家券商需要的元件。缺少元件時，開啟 QtOrder 會提示要安裝哪一項。
+                  </div>
+                </li>
+                <li>
+                  <div class="steps__body">
+                    <strong>開啟</strong>：執行資料夾裡的 <code>QtOrderLauncher.exe</code>；需要桌面捷徑時，在它上面按右鍵 →「傳送到」→「桌面（建立捷徑）」。兆豐與群益第一次登入時，會提示註冊券商下單元件，請依畫面允許 Windows 的系統管理員權限詢問。
+                  </div>
+                </li>
+                <li>
+                  <div class="steps__body">
+                    <strong>啟用與更新</strong>：其餘設定與安裝版的「安裝步驟」相同，安裝目錄就是解壓縮的資料夾。之後由啟動器自動更新；版本說明註明需要重新安裝時，請下載該版的 Zip 版解壓縮覆蓋原資料夾，或改用安裝程式。
+                  </div>
+                </li>
+              </ol>
+            </details>
           </div>
         </div>
       </section>
@@ -339,6 +385,46 @@
                 <li>
                   <div class="steps__body">
                     <strong>自動更新</strong>：每次開啟 QtTrade 時，啟動器會檢查並套用新版本。QtTrade 仍在執行時不會更新，停止後下次開啟才套用。
+                  </div>
+                </li>
+              </ol>
+            </details>
+            <details class="install-card install-steps" data-portable-steps hidden>
+              <summary>
+                <h3>Zip 版（免安裝）步驟</h3>
+                <span class="install-steps__indicator"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+              </summary>
+              <p class="install-card__lead">不方便執行安裝程式時使用。Zip 版不會建立桌面與開始功能表捷徑；請擇一使用安裝版或 Zip 版，兩者共用同一份帳號設定。</p>
+              <ol class="steps" role="list">
+                <li>
+                  <div class="steps__body">
+                    <strong>核對檔案</strong>：在 Zip 檔所在的資料夾開啟 PowerShell，執行下列指令，並與本頁「Zip 版 SHA-256」比對：
+                    <div class="codeblock">
+                      <code data-portable-hash-command>Get-FileHash .\QtTrade_kgi_v&lt;版本&gt;_portable.zip -Algorithm SHA256</code>
+                      <button class="icon-btn" data-copy-portable-command type="button" aria-label="複製 QtTrade Zip 版的核對指令">
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div class="steps__body">
+                    <strong>解除封鎖</strong>：在 Zip 檔按右鍵 →「內容」→ 勾選「解除封鎖」→「確定」，或在 PowerShell 執行 <code>Unblock-File .\&lt;Zip 檔名&gt;</code>。沒有解除封鎖時，Windows 會在每個程式開啟時跳出警告。
+                  </div>
+                </li>
+                <li>
+                  <div class="steps__body">
+                    <strong>解壓縮</strong>：解壓縮到一般使用者可以寫入的資料夾，建議 <code>C:\QtTrade</code>；請勿放在 <code>C:\Program Files</code>，否則無法自動更新。
+                  </div>
+                </li>
+                <li>
+                  <div class="steps__body">
+                    <strong>開啟並登入</strong>：執行資料夾裡的 <code>QtTradeLauncher.exe</code>，在「帳號」頁設定凱基帳號與憑證後按「登入」。第一次登入時 QtTrade 會說明需要註冊凱基簽章元件，按「註冊並登入」後請在 Windows 詢問是否允許變更時選「是」。公司電腦沒有系統管理員權限時，請洽 IT 協助，或改用安裝程式。
+                  </div>
+                </li>
+                <li>
+                  <div class="steps__body">
+                    <strong>自動更新</strong>：與安裝版相同，每次開啟時由啟動器檢查並套用新版本。
                   </div>
                 </li>
               </ol>

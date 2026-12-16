@@ -29,10 +29,11 @@ const NOTE_TYPES = [
 // 陣列順序就是版本歷程中下載檔案的顯示順序。
 const ASSET_KINDS = {
   installer: { label: '安裝程式', icon: 'i-download' },
+  portable: { label: 'Zip 版（免安裝）', icon: 'i-archive' },
   update: { label: '更新套件', icon: 'i-package' },
 };
 const ASSET_ORDER = Object.keys(ASSET_KINDS);
-const ASSET_NOTE = '第一次安裝請用安裝程式；更新套件供啟動器自動更新使用，無法單獨安裝。';
+const ASSET_NOTE = '第一次安裝建議用安裝程式；Zip 版（免安裝）解壓縮後即可使用，之後同樣會自動更新；更新套件供啟動器自動更新使用，無法單獨安裝。';
 
 const dateFmt = new Intl.DateTimeFormat('zh-TW', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' });
 const dateTimeFmt = new Intl.DateTimeFormat('zh-TW', {
@@ -211,9 +212,9 @@ function disclosure(summary, ...content) {
 }
 
 // 只有要核對檔案的人用得到，預設收合。
-function hashRow(asset) {
+function hashRow(asset, label = 'SHA-256') {
   if (typeof asset.sha256 !== 'string') return null;
-  return disclosure('SHA-256', el('div', { class: 'hash' },
+  return disclosure(label, el('div', { class: 'hash' },
     el('code', { class: 'hash__value' }, asset.sha256),
     copyButton(asset.sha256, ` ${asset.name} 的 SHA-256`)));
 }
@@ -280,6 +281,7 @@ function createProductView(product, root) {
     const since = channel === 'stable' ? stableSince(release) : release.publishedAt;
     const sinceLabel = channel === 'stable' && release.promotedAt ? '晉升為穩定版' : '發布';
     const installer = findAsset(release, 'installer', state.broker);
+    const portable = findAsset(release, 'portable', state.broker);
     const fileId = `${titleId}-file`;
 
     return el('article', { class: `channel-card channel-card--${channel}`, 'aria-labelledby': titleId },
@@ -291,7 +293,9 @@ function createProductView(product, root) {
         hint,
         installer && el('div', { class: 'channel-card__actions' },
           downloadButton(installer, meta.button, fileId),
-          el('p', { class: 'channel-card__file', id: fileId }, fileMeta(installer))),
+          el('p', { class: 'channel-card__file', id: fileId }, fileMeta(installer)),
+          // 安裝程式是建議做法，Zip 版放在下面當次要選項
+          portable && portableLink(portable, `${titleId}-portable`)),
         // 放在下載按鈕旁、分隔線之上，兩張卡片的下半部才維持相同結構、分隔線對齊
         release.requiresInstaller && el('p', { class: 'channel-card__notice' }, icon('i-alert', 'icon icon--sm'), installerNotice())),
       // 摘要只放在版本歷程，這裡用連結帶過去，不重複
@@ -301,8 +305,22 @@ function createProductView(product, root) {
           el('span', {}, formatRelative(since))),
         el('a', { class: 'text-link', href: `#${releaseId(release)}` },
           `查看 v${release.version} 版本說明`, icon('i-chevron-right', 'icon icon--sm icon--move')),
-        installer && hashRow(installer)));
+        installer && hashRow(installer, portable ? '安裝程式 SHA-256' : 'SHA-256'),
+        portable && hashRow(portable, 'Zip 版 SHA-256')));
   }
+
+  function portableLink(asset, fileId) {
+    const href = safeUrl(asset.url);
+    if (!href) return null;
+    return el('p', { class: 'channel-card__alt' },
+      el('a', { class: 'text-link', href, 'aria-describedby': fileId },
+        icon('i-archive', 'icon icon--sm'), `下載${BROKER_NAMES[asset.brokerCode]} Zip 版（免安裝）`),
+      el('span', { class: 'channel-card__file', id: fileId }, fileMeta(asset)));
+  }
+
+  // 「安裝與驗證」的 Zip 版步驟：沒有任何版本提供 Zip 版時不顯示
+  const portableRelease = () => [latestStable(state.releases, state.broker), latestPreview(state.releases, state.broker)]
+    .find((release) => release && findAsset(release, 'portable', state.broker)) ?? null;
 
   /* ----- 券商 ----- */
 
@@ -336,6 +354,14 @@ function createProductView(product, root) {
     const release = latestStable(state.releases, state.broker) ?? latestPreview(state.releases, state.broker);
     const installer = release && findAsset(release, 'installer', state.broker);
     q('[data-hash-command]').textContent = `Get-FileHash .\\${installer?.name ?? assetName(product, 'installer', state.broker, '<版本>')} -Algorithm SHA256`;
+
+    const steps = q('[data-portable-steps]');
+    if (steps) {
+      const withPortable = portableRelease();
+      steps.hidden = !state.releases.some((item) => item.assets.some((asset) => asset.kind === 'portable'));
+      const portable = withPortable && findAsset(withPortable, 'portable', state.broker);
+      q('[data-portable-hash-command]').textContent = `Get-FileHash .\\${portable?.name ?? assetName(product, 'portable', state.broker, '<版本>')} -Algorithm SHA256`;
+    }
   }
 
   // 只有一家券商的產品沒有券商切換
@@ -670,6 +696,8 @@ function createProductView(product, root) {
     }
     q('[data-load-more]').addEventListener('click', loadMore);
     bindCopy(q('[data-copy-command]'), () => q('[data-hash-command]').textContent, '指令');
+    const portableCopy = q('[data-copy-portable-command]');
+    if (portableCopy) bindCopy(portableCopy, () => q('[data-portable-hash-command]').textContent, '指令');
   }
 
   init();
