@@ -2,7 +2,7 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-17T07:38:31+08:00",
+  "generatedAt": "2026-12-17T19:16:11+08:00",
   "minimumVersions": {
     "kgi": "1.3.0"
   },
@@ -26,6 +26,50 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.0",
+      "channel": "stable",
+      "publishedAt": "2026-12-17T19:16:11+08:00",
+      "sourceCommit": "a25f383f1e48ad2c23a58621e56f86ed200d6d0d",
+      "summary": "自動更新改為一律開啟，有新版本時啟動器直接更新，無法關閉。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.6.0",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝，啟動器會自動完成更新",
+          "這一版起自動更新一律開啟，無法關閉"
+        ],
+        "improvements": [
+          "「系統 → 軟體更新」的「自動更新」固定勾選、無法取消；之前關閉自動更新的電腦，升級後也會改回開啟",
+          "啟動器發現新版本時直接更新，不再倒數開啟目前版本"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.6.0.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223144717,
+          "sha256": "a0ecfa555a9e16b2248ca32e348dbca00cccd119e8c5b35bfb4b8e6d840c0069",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.6.0/Setup_QtTrade_kgi_v1.6.0.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.6.0.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 298909404,
+          "sha256": "f1b83a613ebe79ebfb105a0e321c0fcf9b2aed1986c12bb02fdb1f8eb82e5074",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.6.0/QtTrade_kgi_v1.6.0.zip"
+        },
+        {
+          "name": "QtTrade_kgi_v1.6.0_portable.zip",
+          "brokerCode": "kgi",
+          "kind": "portable",
+          "size": 298933087,
+          "sha256": "d86321ed92a97decb2da5267388bb8727ebeb5ce7418eacb2103e5497e6dedb5",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.6.0/QtTrade_kgi_v1.6.0_portable.zip"
+        }
+      ]
+    },
     {
       "version": "1.5.0",
       "channel": "preview",
