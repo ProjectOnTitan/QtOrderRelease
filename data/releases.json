@@ -74,13 +74,11 @@
       "channel": "preview",
       "publishedAt": "2026-12-17T10:17:22+08:00",
       "sourceCommit": "6a431715548663d6aa6b92aefb6d9e6891266cf7",
-      "requiresInstaller": true,
-      "summary": "發布中心新增 Zip 版（免安裝）下載；安裝程式的打包方式調整，本版須重新執行安裝程式（或下載新版 Zip 版）。",
+      "summary": "發布中心新增 Zip 版（免安裝）下載；安裝程式的打包方式調整，下單機的功能與操作沒有變動。",
       "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.21",
       "notes": {
         "upgradeNotes": [
-          "本版請至發布中心下載新版安裝程式（Setup）重新執行安裝；覆蓋安裝會保留您原有的登入設定、交易參數與資料。",
-          "使用 Zip 版的電腦，請下載本版 Zip 版解壓縮覆蓋原資料夾。",
+          "這一版不需要重新安裝，啟動器會自動完成更新。",
           "下單機的功能與操作沒有變動。"
         ],
         "features": [
