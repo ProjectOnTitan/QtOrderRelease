@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-17T10:17:22+08:00",
+  "generatedAt": "2026-12-17T19:11:12+08:00",
   "minimumVersions": {
     "taishin": "1.6.19",
     "zf-mega": "1.6.19",
@@ -69,6 +69,100 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.22",
+      "channel": "stable",
+      "publishedAt": "2026-12-17T19:11:12+08:00",
+      "sourceCommit": "ac8ab27e314d1294c79037f46587b7dddee66c3e",
+      "summary": "這一版起不再需要重新安裝，安裝版與 Zip 版都由啟動器自動更新；自動更新一律開啟。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.22",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝，啟動器會自動完成更新；之後的版本也都不必再執行安裝程式。",
+          "自動更新一律開啟、無法關閉：啟動器與「設定 → 系統」的「自動更新」會顯示為勾選且無法變更。",
+          "更新後第一次開啟下單機時，會在背景一併換上新版啟動器，不影響下單。",
+          "從穩定版 1.6.19 升級的客戶，會一併取得 1.6.20、1.6.21 預覽版的變更，內容見發布中心的版本歷程。"
+        ],
+        "improvements": [
+          "啟動器發現新版本時直接更新，不再倒數或詢問。",
+          "群益、兆豐的券商下單元件日後換版時，按「登入」會說明並協助重新註冊，不必重新執行安裝程式。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.22.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 24608630,
+          "sha256": "c5a7867593597835218aafe1f5c34e749032b5aba7f89fd1fbb2c501127dbeb8",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.22/Setup_QtOrder_taishin_v1.6.22.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.22.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 24992180,
+          "sha256": "5a00e94a99751094b961c0df843fdd87c06405c3dc3ed75e1171f81170a9777d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.22/QtOrder_taishin_v1.6.22.zip"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.22_portable.zip",
+          "brokerCode": "taishin",
+          "kind": "portable",
+          "size": 26935477,
+          "sha256": "0cd9eb452e6b5c8ef21ed2df9672e9fce1374dfabb719d4acf82f52cb6498c32",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.22/QtOrder_taishin_v1.6.22_portable.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.22.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 19622665,
+          "sha256": "26772b4822715c2a87eba43482950d370792324d813159ab26a9a603a8020dc0",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.22/Setup_QtOrder_zf-mega_v1.6.22.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.22.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 18829996,
+          "sha256": "9b392286eb07f5124ab3ea413602ccd762db7c453f26f29eead80a863f184e0c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.22/QtOrder_zf-mega_v1.6.22.zip"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.22_portable.zip",
+          "brokerCode": "zf-mega",
+          "kind": "portable",
+          "size": 20768589,
+          "sha256": "96e4dfa2d77f74f4ebf7d51653ec8ffefe8d69f487f51ead33c4ecf73e9e03f7",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.22/QtOrder_zf-mega_v1.6.22_portable.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.22.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 28308180,
+          "sha256": "7ed7733ff8db7a7a355e85d7a6ad3821d30ed95bc414bbb4a9b47c4bb3b96766",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.22/Setup_QtOrder_capital_v1.6.22.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.22.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 29685841,
+          "sha256": "2df8a6acab8d399351bc6ed8b96c9bf912c354f9249ab53927237f2ebb08ce8f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.22/QtOrder_capital_v1.6.22.zip"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.22_portable.zip",
+          "brokerCode": "capital",
+          "kind": "portable",
+          "size": 31622249,
+          "sha256": "e091d6641fa4b37f639e9c9d009fdb264cd786c5b6bcad459f2a98af7c018e50",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.22/QtOrder_capital_v1.6.22_portable.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.21",
       "channel": "preview",
