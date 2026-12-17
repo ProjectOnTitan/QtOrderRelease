@@ -4,7 +4,7 @@
   "mock": false,
   "generatedAt": "2026-12-17T19:16:11+08:00",
   "minimumVersions": {
-    "kgi": "1.3.0"
+    "kgi": "1.6.0"
   },
   "product": {
     "id": "qttrade",
