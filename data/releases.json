@@ -2,11 +2,13 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-23T13:05:18+08:00",
+  "generatedAt": "2026-12-23T13:19:54+08:00",
   "minimumVersions": {
     "taishin": "1.6.22",
     "zf-mega": "1.6.22",
-    "capital": "1.6.22"
+    "capital": "1.6.22",
+    "concords": "1.6.26",
+    "ibfs": "1.6.26"
   },
   "product": {
     "name": "QtOrder",
@@ -45,7 +47,9 @@
         "brokers": [
           "taishin",
           "zf-mega",
-          "capital"
+          "capital",
+          "concords",
+          "ibfs"
         ],
         "url": "https://dotnet.microsoft.com/download/dotnet-framework/net48"
       },
@@ -54,7 +58,9 @@
         "purpose": "券商下單與查詢元件需要的 C++ 執行階段",
         "brokers": [
           "taishin",
-          "zf-mega"
+          "zf-mega",
+          "concords",
+          "ibfs"
         ],
         "url": "https://aka.ms/vc14/vc_redist.x64.exe"
       },
@@ -69,6 +75,79 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.26",
+      "channel": "stable",
+      "publishedAt": "2026-12-23T13:19:54+08:00",
+      "sourceCommit": "36a574b4c6a11083a83cf4e4367057bd443372cc",
+      "summary": "新增康和證券與國票證券下單機支援、支援純 XQ 模式與離線授權自動重連，並修正群益現價與交割資金缺口計算。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.26",
+      "notes": {
+        "features": [
+          "新增康和證券與國票證券下單機支援，包含本機憑證偵測與券商帳務／下單整合。",
+          "支援純 XQ 模式：只要具備軟體授權即可使用 XQ 監控與下單，不再受限於策略憑證授權。"
+        ],
+        "improvements": [
+          "策略參數設定視窗開啟時預設捲動至最上方。",
+          "斷線進入離線授權狀態後，網路恢復時會自動重新連線並恢復下單功能。",
+          "優化各券商整股與零股盤別指令處理，以及 XQ 訊號下單的報價備援機制。"
+        ],
+        "fixes": [
+          "修正群益現價抓取與交割資金缺口計算問題。",
+          "修正康和與國票的庫存查詢、委託回報顯示及成交股數對應問題。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_concords_v1.6.26.exe",
+          "brokerCode": "concords",
+          "kind": "installer",
+          "size": 22012543,
+          "sha256": "c0cfff49aed1702d4dd3e4461262b1e5294f2ef904405bf20aec48fd853cc9aa",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.26/Setup_QtOrder_concords_v1.6.26.exe"
+        },
+        {
+          "name": "QtOrder_concords_v1.6.26.zip",
+          "brokerCode": "concords",
+          "kind": "update",
+          "size": 21631054,
+          "sha256": "3b26c6fde2ae29c951e994f07ba8080085288c3c871e496e4b92448f396468a9",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.26/QtOrder_concords_v1.6.26.zip"
+        },
+        {
+          "name": "QtOrder_concords_v1.6.26_portable.zip",
+          "brokerCode": "concords",
+          "kind": "portable",
+          "size": 23567947,
+          "sha256": "26621b75bb2d6b9ab247bbbe2310d7fa2ff396e8cce499fee2def49dd4489aa5",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.26/QtOrder_concords_v1.6.26_portable.zip"
+        },
+        {
+          "name": "Setup_QtOrder_ibfs_v1.6.26.exe",
+          "brokerCode": "ibfs",
+          "kind": "installer",
+          "size": 20789139,
+          "sha256": "d70362783cf0bd5614a0a0a4e05dacb2695effb804551bee5cc0744768d0ec1c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.26/Setup_QtOrder_ibfs_v1.6.26.exe"
+        },
+        {
+          "name": "QtOrder_ibfs_v1.6.26.zip",
+          "brokerCode": "ibfs",
+          "kind": "update",
+          "size": 20307409,
+          "sha256": "cdeebd47b275063d0ef0f8bc136649346dcdc46425b9a8fefa597c6cd98923f9",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.26/QtOrder_ibfs_v1.6.26.zip"
+        },
+        {
+          "name": "QtOrder_ibfs_v1.6.26_portable.zip",
+          "brokerCode": "ibfs",
+          "kind": "portable",
+          "size": 22244259,
+          "sha256": "c284c88f3f21959ef2b68ec74ecaae05cf3e208c6befe9cc7b6cae8c06b54224",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.26/QtOrder_ibfs_v1.6.26_portable.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.25",
       "channel": "stable",
