@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-22T22:22:56+08:00",
+  "generatedAt": "2026-12-23T13:05:18+08:00",
   "minimumVersions": {
     "taishin": "1.6.22",
     "zf-mega": "1.6.22",
@@ -71,7 +71,7 @@
   "releases": [
     {
       "version": "1.6.25",
-      "channel": "preview",
+      "channel": "stable",
       "publishedAt": "2026-12-22T22:22:56+08:00",
       "sourceCommit": "6440af4f11f1f799bff08d9c48b26b503be1f9a7",
       "summary": "開啟下單機時自動預先登入券商、可直接查詢帳務，主畫面版面調整，並修正台新登入後查詢餘額閃退。",
@@ -167,7 +167,8 @@
           "sha256": "8ccf849b4e7029c3af7cd237f5f729ab8fe6d9a00dc00218150f49dc0c07c274",
           "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.25/QtOrder_capital_v1.6.25_portable.zip"
         }
-      ]
+      ],
+      "promotedAt": "2026-12-23T13:05:18+08:00"
     },
     {
       "version": "1.6.23",
