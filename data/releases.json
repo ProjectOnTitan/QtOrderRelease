@@ -2,7 +2,7 @@
   "$schema": "./releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-23T13:19:54+08:00",
+  "generatedAt": "2026-12-23T14:28:34+08:00",
   "minimumVersions": {
     "taishin": "1.6.22",
     "zf-mega": "1.6.22",
@@ -75,6 +75,151 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.6.27",
+      "channel": "stable",
+      "publishedAt": "2026-12-23T14:28:34+08:00",
+      "sourceCommit": "f419849f825b695da2b195ae117a5aae3ea2d4bf",
+      "summary": "五家券商同步更新至 1.6.27：整合康和證券與國票證券支援、支援純 XQ 模式與離線授權自動重連，並修正群益現價與交割資金缺口計算。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/v1.6.27",
+      "notes": {
+        "features": [
+          "新增康和證券與國票證券下單機支援，包含本機憑證偵測與券商帳務／下單整合。",
+          "支援純 XQ 模式：只要具備軟體授權即可使用 XQ 監控與下單，不再受限於策略憑證授權。"
+        ],
+        "improvements": [
+          "策略參數設定視窗開啟時預設捲動至最上方。",
+          "斷線進入離線授權狀態後，網路恢復時會自動重新連線並恢復下單功能。",
+          "優化各券商整股與零股盤別指令處理，以及 XQ 訊號下單的報價備援機制。"
+        ],
+        "fixes": [
+          "修正群益現價抓取與交割資金缺口計算問題。",
+          "修正康和與國票的庫存查詢、委託回報顯示及成交股數對應問題。"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtOrder_taishin_v1.6.27.exe",
+          "brokerCode": "taishin",
+          "kind": "installer",
+          "size": 24688189,
+          "sha256": "22ce87e2bb26d9c6751a52b1b9055258c51b79a09684f30af1995f4e9c57460f",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/Setup_QtOrder_taishin_v1.6.27.exe"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.27.zip",
+          "brokerCode": "taishin",
+          "kind": "update",
+          "size": 25074845,
+          "sha256": "00996c764924c2b7abf558bacf110d46a8d84b83e53c3cc7d57d53f889ae56d4",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_taishin_v1.6.27.zip"
+        },
+        {
+          "name": "QtOrder_taishin_v1.6.27_portable.zip",
+          "brokerCode": "taishin",
+          "kind": "portable",
+          "size": 27018812,
+          "sha256": "b744f9f7901b8b49348febd6a291ebbc67dc3845080139be49813b9c6f4171e4",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_taishin_v1.6.27_portable.zip"
+        },
+        {
+          "name": "Setup_QtOrder_zf-mega_v1.6.27.exe",
+          "brokerCode": "zf-mega",
+          "kind": "installer",
+          "size": 19702115,
+          "sha256": "5c8eaf7e5445e7bc3266bf998e27ec3ad4f2befa86967877a75ed403c9b41f5c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/Setup_QtOrder_zf-mega_v1.6.27.exe"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.27.zip",
+          "brokerCode": "zf-mega",
+          "kind": "update",
+          "size": 18915975,
+          "sha256": "5f8c28df3b5fde80150dea0fe90bc60cb30146440af92b9412f92f8c6d0631f9",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_zf-mega_v1.6.27.zip"
+        },
+        {
+          "name": "QtOrder_zf-mega_v1.6.27_portable.zip",
+          "brokerCode": "zf-mega",
+          "kind": "portable",
+          "size": 20855234,
+          "sha256": "f12e483da398aa2569537c123a9794e518722ec0d974cc9f66f93a4082b176c2",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_zf-mega_v1.6.27_portable.zip"
+        },
+        {
+          "name": "Setup_QtOrder_capital_v1.6.27.exe",
+          "brokerCode": "capital",
+          "kind": "installer",
+          "size": 28388632,
+          "sha256": "df06c496f4dae7769e5b4b464f4c8bb8264ced6deec8f3c2d6878317d67bc375",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/Setup_QtOrder_capital_v1.6.27.exe"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.27.zip",
+          "brokerCode": "capital",
+          "kind": "update",
+          "size": 29771482,
+          "sha256": "db7459a0528989040791c3f147c417461acc5699461b8638d363d403c031dc9c",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_capital_v1.6.27.zip"
+        },
+        {
+          "name": "QtOrder_capital_v1.6.27_portable.zip",
+          "brokerCode": "capital",
+          "kind": "portable",
+          "size": 31708568,
+          "sha256": "8ba1ee360ea7562cdfc225fd516f95e32da9d7cf0dcb7d89dec2bbf7adba5ffe",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_capital_v1.6.27_portable.zip"
+        },
+        {
+          "name": "Setup_QtOrder_concords_v1.6.27.exe",
+          "brokerCode": "concords",
+          "kind": "installer",
+          "size": 22013537,
+          "sha256": "dc2be99cf014b71e8db1750c35bfa3fc012820f290ad0877f163d929847400d6",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/Setup_QtOrder_concords_v1.6.27.exe"
+        },
+        {
+          "name": "QtOrder_concords_v1.6.27.zip",
+          "brokerCode": "concords",
+          "kind": "update",
+          "size": 21631070,
+          "sha256": "8eb71770b3c989998b9bc83cce6a7847e4ae6af112e18c66c527961d74cb1f18",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_concords_v1.6.27.zip"
+        },
+        {
+          "name": "QtOrder_concords_v1.6.27_portable.zip",
+          "brokerCode": "concords",
+          "kind": "portable",
+          "size": 23567969,
+          "sha256": "fce1fc6b0cbd2c1a7d0ec710c2c1842afc8d193417fec80aa8f42c3284d154bf",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_concords_v1.6.27_portable.zip"
+        },
+        {
+          "name": "Setup_QtOrder_ibfs_v1.6.27.exe",
+          "brokerCode": "ibfs",
+          "kind": "installer",
+          "size": 20789160,
+          "sha256": "e04e21b519aaf3bc1318e0d3cb747c855a0f8e7f68a0d20bad42e7feb2d2f46a",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/Setup_QtOrder_ibfs_v1.6.27.exe"
+        },
+        {
+          "name": "QtOrder_ibfs_v1.6.27.zip",
+          "brokerCode": "ibfs",
+          "kind": "update",
+          "size": 20307421,
+          "sha256": "0c1ef85212c1131ee8daca150719d673eceaa9960ff5e437764410e5cf76dc1d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_ibfs_v1.6.27.zip"
+        },
+        {
+          "name": "QtOrder_ibfs_v1.6.27_portable.zip",
+          "brokerCode": "ibfs",
+          "kind": "portable",
+          "size": 22244279,
+          "sha256": "bd23da1a8544456ab585ac1e3382dc10eafe7bbaba93527e75e0cb0296686ae7",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/v1.6.27/QtOrder_ibfs_v1.6.27_portable.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.26",
       "channel": "stable",
