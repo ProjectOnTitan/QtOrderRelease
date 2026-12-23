@@ -106,12 +106,12 @@ describe('首發', () => {
     assert.throws(() => planPublish(mock, { version: '1.6.0', channel: 'preview' }), /還沒有穩定版/);
     assert.deepEqual(planPublish(mock, { version: '1.6.0', channel: 'stable' }), {
       action: 'publish', version: '1.6.0', channel: 'stable', brokers: BROKERS,
-      previous: { taishin: null, 'zf-mega': null, capital: null },
+      previous: Object.fromEntries(BROKERS.map((b) => [b, null])),
     });
 
     const data = firstRelease();
     assert.equal(data.mock, false);
-    assert.deepEqual(data.minimumVersions, { taishin: '1.6.0', 'zf-mega': '1.6.0', capital: '1.6.0' });
+    assert.deepEqual(data.minimumVersions, Object.fromEntries(BROKERS.map((b) => [b, '1.6.0'])));
     assert.deepEqual(Object.keys(data), ['$schema', 'schemaVersion', 'mock', 'generatedAt', 'minimumVersions', 'product', 'releases']);
     assert.equal(data.generatedAt, day(4));
     assert.deepEqual(data.releases.map((r) => r.version), ['1.6.0']);
@@ -282,7 +282,7 @@ describe('打包結果', () => {
 describe('比較基準', () => {
   it('模擬資料沒有任何正式版本，各家都沒有基準', () => {
     assert.deepEqual(releaseBaselines(mock, { version: '1.8.0' }), {
-      versionPublished: false, brokers: { taishin: null, 'zf-mega': null, capital: null },
+      versionPublished: false, brokers: { taishin: null, 'zf-mega': null, capital: null, concords: null, ibfs: null },
     });
   });
 
@@ -296,6 +296,8 @@ describe('比較基準', () => {
         taishin: { version: '1.6.0', sourceCommit: commitA },
         'zf-mega': null,
         capital: { version: '1.7.0', sourceCommit: commitB },
+        concords: null,
+        ibfs: null,
       },
     });
     assert.equal(releaseBaselines(data, { version: '1.8.0' }).versionPublished, false);

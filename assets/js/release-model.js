@@ -27,7 +27,7 @@ export const stableSince = (release) => release.promotedAt ?? release.publishedA
  * 路徑相對於網站根目錄。 */
 export const PRODUCTS = {
   qtorder: {
-    id: 'qtorder', name: 'QtOrder', brokers: ['taishin', 'zf-mega', 'capital'],
+    id: 'qtorder', name: 'QtOrder', brokers: ['taishin', 'zf-mega', 'capital', 'concords', 'ibfs'],
     record: 'data/releases.json', manifest: 'update.json', tagPrefix: 'v',
   },
   qttrade: {
@@ -35,7 +35,7 @@ export const PRODUCTS = {
     record: 'data/qttrade/releases.json', manifest: 'qttrade/update.json', tagPrefix: 'qttrade-v',
   },
 };
-export const BROKER_NAMES = { taishin: '台新證券', 'zf-mega': '兆豐證券', capital: '群益證券', kgi: '凱基期貨' };
+export const BROKER_NAMES = { taishin: '台新證券', 'zf-mega': '兆豐證券', capital: '群益證券', concords: '康和證券', ibfs: '國票證券', kgi: '凱基期貨' };
 const ALL_BROKERS = Object.values(PRODUCTS).flatMap((product) => product.brokers);
 
 // 發布紀錄沒有 product.id 時預設為 QtOrder。

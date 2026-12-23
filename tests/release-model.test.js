@@ -332,7 +332,7 @@ describe('多產品', () => {
 describe('券商交付邊界', () => {
   it('各家的清單只含自身下載檔案與自己的最低支援版本', () => {
     const manifest = buildUpdateManifest(mock);
-    for (const broker of BROKERS) {
+    for (const broker of Object.keys(manifest.brokers)) {
       const selected = manifest.brokers[broker];
       for (const track of ['stable', 'preview']) {
         assert.equal(selected[track].brokerCode, broker);

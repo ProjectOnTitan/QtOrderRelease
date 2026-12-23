@@ -220,9 +220,9 @@
         },
         "assets": {
           "type": "array",
-          "description": "每個包含的券商各有安裝程式與更新套件，可另有一個 Zip 版（免安裝）：一家 2～3 個，最多三家 9 個。",
+          "description": "每個包含的券商各有安裝程式與更新套件，可另有一個 Zip 版（免安裝）：一家 2～3 個，最多五家 15 個。",
           "minItems": 2,
-          "maxItems": 9,
+          "maxItems": 15,
           "items": {
             "$ref": "#/$defs/asset"
           }
@@ -310,6 +310,8 @@
         "taishin",
         "zf-mega",
         "capital",
+        "concords",
+        "ibfs",
         "kgi"
       ],
       "description": "小寫券商代碼，各產品可用清單由 release-model.js 檢查。"
