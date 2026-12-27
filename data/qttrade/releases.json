@@ -2,7 +2,7 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-28T01:43:37+08:00",
+  "generatedAt": "2026-12-28T02:08:12+08:00",
   "minimumVersions": {
     "kgi": "1.6.0"
   },
@@ -26,6 +26,58 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.7.2",
+      "channel": "preview",
+      "publishedAt": "2026-12-28T02:08:12+08:00",
+      "sourceCommit": "975aff729921a5492bd3a181fc256bd338c2c428",
+      "summary": "首次設定券商帳號更順：匯入憑證會一併保存登入帳密，選好下單帳號後自動登入；修正已開始下單仍提示設定券商帳號。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.7.2",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝，啟動器會自動完成更新"
+        ],
+        "improvements": [
+          "匯入憑證時一併保存已填寫的登入帳號與密碼；切換到其他頁面再回來，還沒儲存的內容也會保留",
+          "選擇下單帳號後按「儲存並登入」即可，不必再按一次「重新登入」；開始下單前修改下單帳號或風控設定，儲存後也會自動重新登入套用",
+          "登入資料補齊後，登入提示會立即更新"
+        ],
+        "fixes": [
+          "首次設定按「登入」時，畫面不再退回啟動畫面而遺失填寫中的內容",
+          "只使用證券帳戶時，儀表板的「設定券商帳號」會正確顯示為已完成"
+        ],
+        "knownIssues": [
+          "文字檔監控尚未以 MultiCharts、XQ 的實際輸出與真實委託完成驗證，建議先以小口數試用，並核對訊號總覽的部位與檔案一致",
+          "商品名稱尚未以凱基的實際資料完成驗證，名稱若有缺漏請以商品代碼為準"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.7.2.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223262670,
+          "sha256": "6f1290d5a8e96ebf46fc418cbf7d9cf7c6b7eca464ba92ce18eace5368e2c7b1",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.7.2/Setup_QtTrade_kgi_v1.7.2.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.7.2.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 299058727,
+          "sha256": "cae2107604bf01ea2d9973d8535f09f726bcdaefc4d32dcb34df1387ae5595a9",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.7.2/QtTrade_kgi_v1.7.2.zip"
+        },
+        {
+          "name": "QtTrade_kgi_v1.7.2_portable.zip",
+          "brokerCode": "kgi",
+          "kind": "portable",
+          "size": 299082500,
+          "sha256": "b36610e0c432071671ddcba57bebac5dc2d80fb25deb37e1c5b1e5ab7cad4fc1",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.7.2/QtTrade_kgi_v1.7.2_portable.zip"
+        }
+      ]
+    },
     {
       "version": "1.7.1",
       "channel": "preview",
