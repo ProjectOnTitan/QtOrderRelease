@@ -2,7 +2,7 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-17T19:16:11+08:00",
+  "generatedAt": "2026-12-28T01:22:26+08:00",
   "minimumVersions": {
     "kgi": "1.6.0"
   },
@@ -26,6 +26,68 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.7.0",
+      "channel": "preview",
+      "publishedAt": "2026-12-28T01:22:26+08:00",
+      "sourceCommit": "17d255c5b37ccf0a0aed39acd46711105b7f39d9",
+      "summary": "新增文字檔監控，可依看盤軟體寫出的部位檔自動下單；主控台頁籤重新整理、商品代碼一律帶名稱，下單中鎖住帳號與策略設定。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.7.0",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝，啟動器會自動完成更新",
+          "原「策略」頁改名為「訊號」，分成訊號總覽與訊號設定；「系統」頁分成系統與通知；帳號清單移到帳號 › 帳號總覽",
+          "下單中不能修改帳號與策略設定，要修改請先到儀表板按「停止下單」"
+        ],
+        "features": [
+          "文字檔監控：看盤軟體（如 MultiCharts、XQ）把部位寫成文字檔，QtTrade 就能依它下單，不需要策略授權金鑰；在訊號 › 訊號設定新增，支援單行覆寫與多行累加兩種格式",
+          "開始監控時檔案裡原有的部位不會下單，之後有變動才下單",
+          "商品代碼一律帶名稱，包含主控台畫面、系統日誌與 Telegram 通知",
+          "系統日誌可放到最大或縮到最小"
+        ],
+        "improvements": [
+          "儀表板改為統整頁，資金、庫存、訊號與今日委託／成交回報一個畫面看完",
+          "「測試連線」移到帳號設定的登入資訊；停用的帳戶不再顯示詳細設定",
+          "系統日誌與 Telegram 不再重複推送同一原因的警告"
+        ],
+        "fixes": [
+          "關閉 QtTrade 時會等帳號登出券商再結束，不再中途強制關閉",
+          "開啟主控台時不再誤跳「已重新連上主控台」",
+          "修正安裝後主視窗與系統匣圖示的載入方式"
+        ],
+        "knownIssues": [
+          "文字檔監控尚未以 MultiCharts、XQ 的實際輸出與真實委託完成驗證，建議先以小口數試用，並核對訊號總覽的部位與檔案一致",
+          "商品名稱尚未以凱基的實際資料完成驗證，名稱若有缺漏請以商品代碼為準",
+          "視窗較窄時，證券帳號明細的「可用買進額度」可能顯示不完整"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.7.0.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223261738,
+          "sha256": "8add00548e9a7ee9f6c4bb6c6dac6af81f73582f061c841a3b477c6154aa317d",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.7.0/Setup_QtTrade_kgi_v1.7.0.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.7.0.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 299057858,
+          "sha256": "e79526cc915a6ac32d12b0f25ee48f2581be60e29e8003a87a60e91adb1d7689",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.7.0/QtTrade_kgi_v1.7.0.zip"
+        },
+        {
+          "name": "QtTrade_kgi_v1.7.0_portable.zip",
+          "brokerCode": "kgi",
+          "kind": "portable",
+          "size": 299081631,
+          "sha256": "be13d98e26c548d5ce910e85a49bf787455ef16c2403f0bdb343150a475f14f5",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.7.0/QtTrade_kgi_v1.7.0_portable.zip"
+        }
+      ]
+    },
     {
       "version": "1.6.0",
       "channel": "stable",
