@@ -2,7 +2,7 @@
   "$schema": "../releases.schema.json",
   "schemaVersion": 4,
   "mock": false,
-  "generatedAt": "2026-12-28T01:22:26+08:00",
+  "generatedAt": "2026-12-28T01:43:37+08:00",
   "minimumVersions": {
     "kgi": "1.6.0"
   },
@@ -26,6 +26,52 @@
     ]
   },
   "releases": [
+    {
+      "version": "1.7.1",
+      "channel": "preview",
+      "publishedAt": "2026-12-28T01:43:37+08:00",
+      "sourceCommit": "bf9d032842319ee5412a460e8bd17e37917c742f",
+      "summary": "修正證券帳號明細的「可用買進額度」顯示不完整。",
+      "releaseUrl": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/tag/qttrade-v1.7.1",
+      "notes": {
+        "upgradeNotes": [
+          "這一版不需要重新安裝，啟動器會自動完成更新"
+        ],
+        "fixes": [
+          "證券帳號明細的「可用買進額度」完整顯示可用額度與購買力上限，不再被旁邊的欄位蓋住"
+        ],
+        "knownIssues": [
+          "文字檔監控尚未以 MultiCharts、XQ 的實際輸出與真實委託完成驗證，建議先以小口數試用，並核對訊號總覽的部位與檔案一致",
+          "商品名稱尚未以凱基的實際資料完成驗證，名稱若有缺漏請以商品代碼為準"
+        ]
+      },
+      "assets": [
+        {
+          "name": "Setup_QtTrade_kgi_v1.7.1.exe",
+          "brokerCode": "kgi",
+          "kind": "installer",
+          "size": 223253177,
+          "sha256": "e730ba3f1d3d7581b043ce6db0a31e6369875822a23ad1ff777af82cd8f35db4",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.7.1/Setup_QtTrade_kgi_v1.7.1.exe"
+        },
+        {
+          "name": "QtTrade_kgi_v1.7.1.zip",
+          "brokerCode": "kgi",
+          "kind": "update",
+          "size": 299058016,
+          "sha256": "f0b581ce2a41bd0b0bab05ed4e732b538da523f46dd055801698775c72af0c55",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.7.1/QtTrade_kgi_v1.7.1.zip"
+        },
+        {
+          "name": "QtTrade_kgi_v1.7.1_portable.zip",
+          "brokerCode": "kgi",
+          "kind": "portable",
+          "size": 299081789,
+          "sha256": "874c65ffca0a0a9ca26ffdfabbdc1fd436c10dbecaf9aac1594a4e678e6fd192",
+          "url": "https://github.com/ProjectOnTitan/QtOrderRelease/releases/download/qttrade-v1.7.1/QtTrade_kgi_v1.7.1_portable.zip"
+        }
+      ]
+    },
     {
       "version": "1.7.0",
       "channel": "preview",
