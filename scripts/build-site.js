@@ -8,7 +8,7 @@ import { PRODUCTS, buildUpdateManifest, productOf } from '../assets/js/release-m
 import { validateReleaseData } from './validate.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE_FILES = ['index.html', 'assets', 'data'];
+const SITE_FILES = ['index.html', 'assets', 'data', 'qttrade'];
 const ROBOTS_MARKER = /<!-- build:robots[^>]*-->/;
 
 const readJson = (path) => JSON.parse(readFileSync(join(root, path), 'utf8'));

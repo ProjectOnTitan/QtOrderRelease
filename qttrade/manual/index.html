@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QtTrade 使用手冊</title>
+<style>
+:root{
+  --ink:#0f1b2d; --ink-2:#3d4b60; --ink-3:#6b778a; --line:#e3e8ef; --bg:#f6f8fb; --card:#fff;
+  --brand:#2f6bff; --brand-2:#1d4fd8; --brand-soft:#eaf1ff; --accent:#ffb020; --ok:#15a36b; --warn:#d98a00; --crit:#d64545;
+  --radius:16px; --shadow:0 1px 2px rgba(15,27,45,.06),0 8px 24px rgba(15,27,45,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--brand-2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:60px;overflow-x:auto}
+.nav .brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.nav .brand img{width:28px;height:28px}
+.nav a{color:var(--ink-2);text-decoration:none;font-size:14px;white-space:nowrap}
+.nav a:hover{color:var(--brand-2)}
+.nav .links{display:flex;gap:18px;margin-left:auto}
+/* hero */
+.hero{background:linear-gradient(135deg,#0b1730 0%,#132a5c 55%,#173fa6 120%);color:#fff;padding:88px 0 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.45),transparent 65%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:var(--brand-2)}
+.hero .eyebrow{color:#9db8ff}
+.hero h1{font-size:46px;line-height:1.2;margin:14px 0 18px;letter-spacing:.01em}
+.hero p.lead{font-size:19px;color:#c9d6f5;margin:0 0 28px;max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-size:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.hero .shot{border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12)}
+/* sections */
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+section.alt{background:#fff}
+h2{font-size:32px;line-height:1.3;margin:10px 0 12px}
+h3{font-size:22px;margin:0 0 6px}
+.sub{color:var(--ink-3);font-size:17px;margin:0 0 40px;max-width:40em}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card h3{margin:12px 0 6px;font-size:18px}
+.card p{margin:0;color:var(--ink-2);font-size:15px}
+.num{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand-2);display:grid;place-items:center}
+.icon svg{width:24px;height:24px}
+/* screen blocks */
+.screen{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center;margin:0 0 72px}
+.screen:last-child{margin-bottom:0}
+.screen.flip{grid-template-columns:1.2fr .8fr}
+.screen.flip .text{order:2}
+.screen.wide{grid-template-columns:1fr;gap:22px}
+.purpose{display:inline-flex;gap:8px;align-items:baseline;background:var(--brand-soft);color:var(--brand-2);font-weight:700;font-size:15px;padding:6px 12px;border-radius:8px;margin:6px 0 14px}
+.purpose b{font-weight:800}
+ul.pts{list-style:none;padding:0;margin:0}
+ul.pts li{position:relative;padding-left:22px;margin:8px 0;color:var(--ink-2)}
+ul.pts li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+figure{margin:0}
+figure img{border-radius:12px;border:1px solid #1c2a44;box-shadow:var(--shadow);cursor:zoom-in;background:#0b1424}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:10px;text-align:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+/* legend */
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.legend div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.legend i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#111;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:14px}
+.legend b{display:block;font-size:15px}
+.legend span{font-size:14px;color:var(--ink-3)}
+/* timeline */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:10px}
+.timeline::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:3px;background:linear-gradient(90deg,var(--brand),#7aa2ff)}
+.tl{text-align:center;padding:0 10px;position:relative}
+.tl .dot{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--brand);margin:0 auto 14px;display:grid;place-items:center;font-weight:800;color:var(--brand-2);font-size:13px}
+.tl b{display:block;font-size:20px}
+.tl span{color:var(--ink-3);font-size:14px}
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--ink-2)}
+.tag::before{content:"✓";color:var(--ok);font-weight:800;margin-right:8px}
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.faq div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.faq b{display:block;margin-bottom:4px}
+.faq span{color:var(--ink-2);font-size:15px}
+.note{border:1px solid #f0d49a;background:#fff8ea;padding:14px 18px;border-radius:8px;color:#5c4300;font-size:15px}
+footer{padding:40px 0 60px;color:var(--ink-3);font-size:13px;text-align:center}
+/* lightbox */
+dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog.lb::backdrop{background:rgba(6,12,24,.86)}
+dialog.lb img{max-width:96vw;max-height:94vh;border-radius:10px;cursor:zoom-out}
+@media (max-width:900px){
+  .hero .wrap,.screen,.screen.flip{grid-template-columns:1fr}.screen.flip .text{order:0}
+  .g3,.g4,.legend,.faq{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr;row-gap:28px}.timeline::before{display:none}
+  .hero h1{font-size:34px}.nav .links{display:none}
+}
+@media print{
+  .nav{display:none}section{padding:36px 0;break-inside:avoid-page}.screen{break-inside:avoid}
+  .hero{padding:40px 0}body{background:#fff}
+}
+.ih{display:flex;align-items:center;gap:12px}.card h3.ih{margin:0 0 8px}.ih .ic{flex:none;display:inline-flex;color:var(--brand-2)}.ih .ic svg{width:26px;height:26px}.ih .num{flex:none}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <div class="brand"><img src="images/logo.png" alt="">QtTrade 使用手冊</div>
+  <div class="links">
+    <a href="#start">開始使用</a><a href="#overview">主畫面</a><a href="#trading">開始下單</a><a href="#accounts">帳號</a>
+    <a href="#detail">帳號明細</a><a href="#signals">訊號</a><a href="#filewatch">文字檔監控</a><a href="#system">系統</a><a href="#daily">每日運作</a><a href="#faq">常見問題</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>策略訊號進來，<br>自動下到你的帳戶</h1>
+    <p class="lead">QtTrade 依你訂閱的策略，自動在凱基期貨與證券帳戶下單。<br>平常掃一眼就好，出狀況時它會主動告訴你。</p>
+    <div class="chips"><span class="chip">期貨＋證券</span><span class="chip">策略部位即時對帳</span><span class="chip">出事主動通知</span><span class="chip">每日自動運作</span></div>
+  </div>
+  <img class="shot" src="images/tt-dashboard.png" alt="QtTrade 主畫面">
+</div></header>
+
+<!-- 1 開始使用 -->
+<section id="start" class="alt"><div class="wrap">
+  <h2>三件事，就能開始</h2>
+  <p class="sub">第一次開啟時，儀表板最上方會出現「開始使用」清單。照順序完成，清單就會自動消失。</p>
+  <div class="grid g3" style="margin-bottom:36px">
+    <div class="card"><h3 class="ih"><span class="num">1</span>啟用軟體授權</h3><p>輸入購買時取得的授權碼。</p></div>
+    <div class="card"><h3 class="ih"><span class="num">2</span>設定策略金鑰</h3><p>貼上策略平台的 API 金鑰，訂閱的策略會自動帶入。</p></div>
+    <div class="card"><h3 class="ih"><span class="num">3</span>設定券商帳號</h3><p>填入凱基登入帳密，並匯入下單憑證。</p></div>
+  </div>
+  <figure><img src="images/tt-setup-guide.png" alt="首次設定引導"><figcaption>首次設定引導：每一項都有「前往設定」，直接帶你到要填的地方</figcaption></figure>
+</div></section>
+
+<!-- 2 主畫面 -->
+<section id="overview"><div class="wrap">
+  <h2>主畫面一覽</h2>
+  <p class="sub">一個畫面看完：有沒有在下單、資金與損益、庫存、訊號與今天的委託。</p>
+  <figure><img src="images/tt-dashboard-annotated.png" alt="主畫面各區塊標註"></figure>
+  <div class="legend">
+    <div><i>1</i><p style="margin:0"><b>功能頁籤</b><span>儀表板、帳號、訊號、系統；數字鍵 1–4 切換</span></p></div>
+    <div><i>2</i><p style="margin:0"><b>連線燈號</b><span>實單／模擬、訊號、帳號連線與時鐘</span></p></div>
+    <div><i>3</i><p style="margin:0"><b>下單開關</b><span>開始／停止自動下單</span></p></div>
+    <div><i>4</i><p style="margin:0"><b>資金總覽</b><span>權益數、庫存市值、未實現與已實現損益</span></p></div>
+    <div><i>5</i><p style="margin:0"><b>庫存</b><span>各帳號持有的商品、均價與損益；點一列開啟帳號明細</span></p></div>
+    <div><i>6</i><p style="margin:0"><b>訊號</b><span>每支策略有沒有跟單、部位是否同步</span></p></div>
+    <div><i>7</i><p style="margin:0"><b>委託／成交回報</b><span>今天的委託結果，可只看成交或失敗</span></p></div>
+    <div><i>8</i><p style="margin:0"><b>系統日誌</b><span>平常縮到最小，右側按鈕可放到最大</span></p></div>
+  </div>
+</div></section>
+
+<!-- 3 開始下單 -->
+<section id="trading" class="alt"><div class="wrap">
+  <h2>開始與停止下單</h2>
+  <p class="sub">一顆按鈕控制自動交易。勾選「啟動後自動開始下單」，每天開機就會自己跑。</p>
+
+  <div class="screen">
+    <div class="text">
+      <h3>下單開關</h3>
+      <div class="purpose"><b>用途</b>一鍵開始或停止依訊號下單</div>
+      <ul class="pts">
+        <li>開始時自動登入凱基，登入成功倒數 10 秒後開始</li>
+        <li>停止後訊號只通知、不送單；已送出的委託不受影響</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <figure><img src="images/tt-trading-countdown.png" alt="倒數自動開始"><figcaption>倒數中，可隨時取消</figcaption></figure>
+      <figure><img src="images/tt-trading-running.png" alt="下單中"><figcaption>下單中</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="screen flip">
+    <div class="text">
+      <h3>每日額度確認</h3>
+      <div class="purpose"><b>用途</b>開盤前確認今天可以下單的額度</div>
+      <ul class="pts">
+        <li>登入後列出交易權限與可用購買力</li>
+        <li>確認前只賣不買，避免超額買進</li>
+        <li>無人值守時可在帳號設定關閉提示</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-buying-power-confirm.png" alt="每日開盤額度確認"><figcaption>每日開盤可下單額度與交易權限確認</figcaption></figure>
+  </div>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>下單中鎖住設定</h3>
+      <div class="purpose"><b>用途</b>避免交易進行中誤改帳號、風控與策略</div>
+      <ul class="pts">
+        <li>要修改請先到儀表板按「停止下單」</li>
+        <li>停止後改的登入資料、下單帳號與風控，重新開啟 QtTrade 才套用</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-settings-locked.png" alt="下單中設定鎖住的提示"></figure>
+  </div>
+</div></section>
+
+<!-- 4 帳號 -->
+<section id="accounts"><div class="wrap">
+  <h2>帳號</h2>
+  <p class="sub">登入狀態、憑證效期與風控設定，都在這一頁。</p>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>帳號總覽</h3>
+      <div class="purpose"><b>用途</b>快速看每個帳號的狀態、資金、部位同步與憑證剩餘天數</div>
+      <ul class="pts">
+        <li>可依警告、部位同步差異等條件篩選</li>
+        <li>點帳號開啟明細</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-accounts.png" alt="帳號總覽"></figure>
+  </div>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>帳號設定</h3>
+      <div class="purpose"><b>用途</b>管理登入資訊、選擇下單帳號、設定風控</div>
+      <ul class="pts">
+        <li>登入資訊：憑證效期、重新登入，並可「測試連線」</li>
+        <li>證券：購買力上限、零股、委託價格與跳動門檻</li>
+        <li>期貨：最大持倉、本金與水位警戒</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-account-settings.png" alt="帳號設定"></figure>
+  </div>
+
+  <div class="grid g2">
+    <div>
+      <h3>選擇下單帳號</h3>
+      <div class="purpose"><b>用途</b>名下有多個帳號時，指定用哪一個下單</div>
+      <figure><img src="images/tt-account-select.png" alt="選擇下單帳號"></figure>
+    </div>
+    <div>
+      <h3>帳戶資料</h3>
+      <div class="purpose"><b>用途</b>查看券商回傳的名下帳號與憑證效期</div>
+      <figure><img src="images/tt-login-info.png" alt="帳戶資料"></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5 帳號明細 -->
+<section id="detail" class="alt"><div class="wrap">
+  <h2>帳號明細：需要時親自介入</h2>
+  <p class="sub">在帳號總覽點帳號，或在儀表板點庫存、回報的任一列即可開啟。按 J／K 切換上下一個帳號。</p>
+
+  <div class="screen">
+    <div class="text">
+      <h3>證券明細</h3>
+      <div class="purpose"><b>用途</b>看資金、庫存損益與部位差異，一鍵補單</div>
+      <ul class="pts">
+        <li>頂部直接說明「為什麼是警告」</li>
+        <li>庫存逐檔標示與策略「同步」或「不同步」</li>
+        <li>帳號補單、重新查詢、重新連線、停止帳號</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-detail-stock.png" alt="證券帳號明細"></figure>
+  </div>
+
+  <div class="screen flip">
+    <div class="text">
+      <h3>期貨明細</h3>
+      <div class="purpose"><b>用途</b>掌握權益數、保證金與風險指標</div>
+      <ul class="pts">
+        <li>原始／維持保證金與權益數警戒線</li>
+        <li>各商品部位與策略目標一目了然</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-detail-futures.png" alt="期貨帳號明細"></figure>
+  </div>
+
+  <div class="screen">
+    <div class="text">
+      <h3>委託／成交回報</h3>
+      <div class="purpose"><b>用途</b>追蹤每一筆委託的結果</div>
+      <ul class="pts">
+        <li>依狀態篩選：已成交、在途、失敗、補單</li>
+        <li>失敗原因直接列出，未成交可刪單</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-orders.png" alt="委託成交回報"></figure>
+  </div>
+
+  <div class="screen flip">
+    <div class="text">
+      <h3>手動下單</h3>
+      <div class="purpose"><b>用途</b>自己下單或一鍵平倉</div>
+      <ul class="pts">
+        <li>證券以股輸入，滿 1,000 股自動拆整股＋零股</li>
+        <li>勾選確認才送出，清楚標示「實單」</li>
+        <li>同樣經過風控檢查</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-manual-order.png" alt="手動下單"></figure>
+  </div>
+</div></section>
+
+<!-- 6 訊號 -->
+<section id="signals"><div class="wrap">
+  <h2>訊號</h2>
+  <p class="sub">跟哪些策略、下多大，以及帳上部位是否跟策略一致。</p>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>訊號總覽</h3>
+      <div class="purpose"><b>用途</b>設定每支策略要不要跟、下多大，並對照帳上庫存</div>
+      <ul class="pts">
+        <li>期貨設倍率，可改下大台、小台或微台</li>
+        <li>證券可用倍率或「每張金額」換算股數</li>
+        <li>策略庫存與帳號庫存並列，有差異可直接補單</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-strategies.png" alt="訊號總覽"></figure>
+  </div>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>證券部位同步</h3>
+      <div class="purpose"><b>用途</b>處理暫停的訊號，以及帳上與策略不一致的股票</div>
+      <ul class="pts">
+        <li>數量異常的訊號先暫停，按「確認放行」才下單</li>
+        <li>差異逐檔列出，可單筆補單</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-strategy-positions.png" alt="證券部位同步"></figure>
+  </div>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>訊號設定</h3>
+      <div class="purpose"><b>用途</b>管理策略授權金鑰、訊號連線與文字檔監控</div>
+      <ul class="pts">
+        <li>金鑰生效後只顯示遮罩，要換時按「重新輸入」</li>
+        <li>收不到策略時先按「測試連線」</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-signal-settings.png" alt="訊號設定"></figure>
+  </div>
+</div></section>
+
+<!-- 7 文字檔監控 -->
+<section id="filewatch" class="alt"><div class="wrap">
+  <h2>文字檔監控：跟自己的看盤軟體</h2>
+  <p class="sub">看盤軟體（如 MultiCharts、XQ）把部位寫成文字檔，QtTrade 就能依它下單，不需要策略金鑰。</p>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>監控清單</h3>
+      <div class="purpose"><b>用途</b>看每個檔案是否正常、目前部位與最後更新時間</div>
+      <ul class="pts">
+        <li>每個檔案是一支「本機」策略，倍率與跟單在訊號總覽設定</li>
+        <li>開始監控時原有的部位不會下單，之後有變動才下單</li>
+        <li>刪除監控不會自動處理現有庫存</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-file-watch.png" alt="文字檔監控清單"></figure>
+  </div>
+
+  <div class="screen">
+    <div class="text">
+      <h3>新增監控</h3>
+      <div class="purpose"><b>用途</b>選擇格式、市場、商品與檔案</div>
+      <ul class="pts">
+        <li>單行覆寫：一個檔案一檔商品</li>
+        <li>多行累加：每行帶商品，證券可有多檔，期貨限一檔</li>
+        <li>期貨以口計，證券以股計</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-file-watch-add.png" alt="新增監控"></figure>
+  </div>
+
+  <h3>格式說明</h3>
+  <div class="purpose"><b>用途</b>對照檔案每一行的寫法、範例與常見錯誤</div>
+  <div class="pair">
+    <figure><img src="images/tt-file-format-single.png" alt="單行覆寫格式說明"><figcaption>單行覆寫</figcaption></figure>
+    <figure><img src="images/tt-file-format-multi.png" alt="多行累加格式說明"><figcaption>多行累加</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- 8 系統 -->
+<section id="system"><div class="wrap">
+  <h2>系統與通知</h2>
+  <p class="sub">授權、更新與通知，分成「系統」和「通知」兩個頁籤。</p>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>系統</h3>
+      <div class="purpose"><b>用途</b>管理軟體授權與更新通道，並可一鍵產生診斷檔</div>
+    </div>
+    <figure><img src="images/tt-system.png" alt="系統頁籤"></figure>
+  </div>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>通知</h3>
+      <div class="purpose"><b>用途</b>設定 Telegram 通知，並逐項開關 8 類桌面通知</div>
+    </div>
+    <figure><img src="images/tt-desktop-notify.png" alt="通知頁籤"></figure>
+  </div>
+
+  <div class="screen">
+    <div class="text">
+      <h3>待處理鈴鐺</h3>
+      <div class="purpose"><b>用途</b>需要你處理的事，集中在右上角</div>
+    </div>
+    <figure><img src="images/tt-bell.png" alt="待處理鈴鐺" style="max-width:480px"></figure>
+  </div>
+
+  <div class="screen wide">
+    <div class="text">
+      <h3>系統日誌</h3>
+      <div class="purpose"><b>用途</b>每一筆訊號、委託與成交都有紀錄</div>
+      <ul class="pts">
+        <li>依錯誤、警告、資訊篩選，或搜尋帳號與關鍵字</li>
+        <li>右側按鈕放到最大或縮到最小，按 Esc 還原</li>
+      </ul>
+    </div>
+    <figure><img src="images/tt-log-dock.png" alt="系統日誌放到最大"></figure>
+  </div>
+</div></section>
+
+<!-- 9 每日運作 -->
+<section id="daily" class="alt"><div class="wrap">
+  <h2>每天自己運作</h2>
+  <p class="sub">收盤後自動關閉，下一盤開始前自動重開，順便檢查更新。</p>
+  <div class="timeline">
+    <div class="tl"><div class="dot">夜盤</div><b>05:05</b><span>夜盤收盤後關閉</span></div>
+    <div class="tl"><div class="dot">日盤</div><b>08:33</b><span>自動重新開啟</span></div>
+    <div class="tl"><div class="dot">收盤</div><b>13:50</b><span>日盤收盤後關閉<br>（有證券帳戶為 14:35）</span></div>
+    <div class="tl"><div class="dot">夜盤</div><b>14:33</b><span>自動重新開啟</span></div>
+  </div>
+  <div class="grid g3" style="margin-top:44px">
+    <div class="card"><h3 class="ih"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>自動更新</h3><p>有新版本時啟動器直接更新，不需重新安裝。</p></div>
+    <div class="card"><h3 class="ih"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></span>多管道通知</h3><p>畫面告警、告警音、Windows 通知與 Telegram。</p></div>
+    <div class="card"><h3 class="ih"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>機密受保護</h3><p>密碼與金鑰存在本機並受 Windows 保護，畫面只顯示遮罩。</p></div>
+  </div>
+</div></section>
+
+<!-- 10 內建保護 -->
+<section><div class="wrap">
+  <h2>內建保護，不用設定</h2>
+  <p class="sub">判斷不了就先擋下並通知你，不會用猜的送單。</p>
+  <div class="tags">
+    <span class="tag">同一則訊號不處理兩次</span><span class="tag">部位不超過最大持倉</span><span class="tag">市價單自動拆單</span>
+    <span class="tag">過期訊號不下單</span><span class="tag">送單結果不明即暫停</span><span class="tag">只做現股，不放空不當沖</span>
+    <span class="tag">當日買進不當日賣出</span><span class="tag">賣出不超過庫存</span><span class="tag">委託價夾在漲跌停內</span>
+    <span class="tag">只在交易時段送單</span><span class="tag">庫存過舊即暫停下單</span><span class="tag">數量異常先暫停確認</span>
+  </div>
+</div></section>
+
+<!-- 11 FAQ -->
+<section id="faq" class="alt"><div class="wrap">
+  <h2>常見問題</h2>
+  <p class="sub">多數狀況，系統日誌都會寫出原因。</p>
+  <div class="faq">
+    <div><b>訊號來了卻沒下單？</b><span>先確認已按「開始下單」，再看日誌的原因（滿倉、過期、暫停等）。</span></div>
+    <div><b>訊號總覽沒有策略？</b><span>到訊號 › 訊號設定按「測試連線」，確認金鑰有效、策略未到期。</span></div>
+    <div><b>證券買單沒有送出？</b><span>多半是超過購買力上限，或今天尚未確認可下單額度。</span></div>
+    <div><b>帳號顯示暫停下單？</b><span>送單結果不明時的保護。到凱基確認委託與庫存，一致後自動恢復。</span></div>
+    <div><b>要把紀錄交給客服？</b><span>系統 › 系統 › 系統資訊按「產生診斷檔」，不含密碼與金鑰。</span></div>
+    <div><b>可以讓電腦睡眠嗎？</b><span>請保持開機並登入 Windows；QtTrade 連線期間會防止睡眠。</span></div>
+    <div><b>設定欄位不能改？</b><span>下單中會鎖住帳號與策略設定，先到儀表板按「停止下單」。</span></div>
+    <div><b>文字檔監控顯示「有無效行」？</b><span>按「格式說明」對照每一行的寫法；無效的行不會下單。</span></div>
+  </div>
+  <p class="note" style="margin-top:32px">QtTrade 送出的是<b>真實委託</b>。第一次開始下單前，請先確認帳上部位與訊號總覽的策略庫存一致。</p>
+</div></section>
+
+<footer>QtTrade 使用手冊 · 畫面為假資料示意，姓名、帳號、授權碼與金鑰均已模糊處理 · 依 v1.7.1 撰寫，較早的版本畫面與頁籤名稱可能不同 · <a href="../../#qttrade">回發布中心</a></footer>
+
+<dialog class="lb" id="lb"></dialog>
+<script>
+const lb=document.getElementById('lb'),lbi=lb.appendChild(document.createElement('img'));
+document.querySelectorAll('figure img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.showModal()}));
+lb.addEventListener('click',()=>lb.close());
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@ QtOrder 與 QtTrade 的官方發布中心，透過 GitHub Pages 提供最新版�
 - 發布中心：`https://projectontitan.github.io/QtOrderRelease/`
 - QtOrder 更新清單：`https://projectontitan.github.io/QtOrderRelease/update.json`
 - QtTrade 更新清單：`https://projectontitan.github.io/QtOrderRelease/qttrade/update.json`
+- QtTrade 使用手冊：`https://projectontitan.github.io/QtOrderRelease/qttrade/manual/`
 
 ## 產品與交付檔案
 
